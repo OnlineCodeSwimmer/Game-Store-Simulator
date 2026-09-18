@@ -1,0 +1,46 @@
+=====================
+
+Shop Building
+
+=====================
+
+Model By LagzDesign
+
+=====================
+
+Shop building, with a modern and minimalist design and empty interior for full customization, openable doors , customizable sign that can be edited or completely removed. Game ready Model, Great for Games, Renders or Animations.
+
+=====================
+
+-> CONTENT:
+ - Blender file (native)
+ - Fbx File
+ - Obj + mtl files
+ - 14 Textures
+ - 2 Normal Maps
+ - Documentation
+
+-> FEATURES:
+ - Game ready Model, well optimized.
+ - Empty interior allowing you to customize it however you want, with openable doors.
+ - Customizable sign, can be changed or completely removed.
+ - 3 Model formats to choose from.
+
+-> TECHNICAL:
+ - If Textures are missing when importing, Please Import the textures manually into your Game engine/ 3D Software, And Use the Material Manager to Add them Back or customize them.
+ - .blend File (Blender) is Added in case you want to tweak your Model for a specific Game engine/ 3D Software.
+
+-> REQUIREMENTS:
+ - This Model should work with any Game engine or 3d software, make sure to import correctly
+
+=====================
+
+Please DO NOT hesitate to contact me if you need help with any of my Models!!
+
+=====================
+
+if you have any issues, suggestions or questions:
+
+<> DISCORD DM: lagz_doing_ntg
+<> WEBSITE:https://lagzsite.carrd.co/
+<> EMAIL: mehdilagzoulicar@gmail.com

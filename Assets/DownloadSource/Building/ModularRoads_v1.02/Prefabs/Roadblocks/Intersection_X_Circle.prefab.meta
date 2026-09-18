@@ -1,0 +1,25 @@
+fileFormatVersion: 2
+guid: dc5faa8f7af6e46e98e6e2bd0c47f23a
+labels:
+- Street
+- Road
+- Intersection
+- City
+- Town
+- Tile
+- Traffic
+- Block
+- Light
+- Navmesh
+- Ped
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 39961
+  packageName: Modular Roads
+  packageVersion: 1.02
+  assetPath: Assets/ModularRoads_v1.02/Prefabs/Roadblocks/Intersection_X_Circle.prefab
+  uploadId: 443756

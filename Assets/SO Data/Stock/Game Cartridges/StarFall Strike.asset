@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb492d0f00624c4288339ca37b98198, type: 3}
+  m_Name: StarFall Strike
+  m_EditorClassIdentifier: Assembly-CSharp::StockBasicData
+  stockId: 00001
+  stockName: StarFall Strike
+  stockType: 0
+  prefab: {fileID: 3047285443851278520, guid: e831a7255282d7a48b73c5c6146f0349, type: 3}
+  purchasePrice: 3
+  defaultSellPrice: 5
+  productIcon: {fileID: 21300000, guid: 913511b8c66b3134085e747c3adb7899, type: 3}

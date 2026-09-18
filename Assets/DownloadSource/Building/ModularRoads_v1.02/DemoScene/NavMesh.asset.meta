@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 3d9b98e2b045e470c8963cdd7c31d9be
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 39961
+  packageName: Modular Roads
+  packageVersion: 1.02
+  assetPath: Assets/ModularRoads_v1.02/DemoScene/NavMesh.asset
+  uploadId: 443756

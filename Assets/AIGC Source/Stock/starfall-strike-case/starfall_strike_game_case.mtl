@@ -1,0 +1,17 @@
+# STARFALL STRIKE materials
+newmtl Case_Blue
+Ka 0.010 0.020 0.120
+Kd 0.025 0.090 0.750
+Ks 0.700 0.800 1.000
+Ns 180.000
+d 0.960
+illum 2
+
+newmtl Cover_Print
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.080 0.080 0.080
+Ns 20.000
+d 1.000
+illum 2
+map_Kd Textures/starfall_strike_cover.png
