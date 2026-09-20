@@ -29,7 +29,7 @@ public class StockCardboardBox : CardBoardBox
         for (int i = 0; i < Amount; i++)
         {
             Transform point = placement.GetChild(i);
-            GameObject stock = PoolManager.instance.Get(stockBasicData.prefab.name);
+            GameObject stock = PoolManager.instance.Get(stockBasicData.prefab);
             Rigidbody stockRb=stock.GetComponent<Rigidbody>();
 
 

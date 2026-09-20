@@ -18,7 +18,7 @@ public class SpawnCardboardBoxPoint : MonoBehaviour
 
     private GameObject PrepareBox(GameObject boxPrefab)
     {
-        GameObject box =PoolManager.instance.Get(boxPrefab.name);
+        GameObject box =PoolManager.instance.Get(boxPrefab);
         box.transform.SetParent(transform);
         box.transform.localPosition = Vector3.zero;
         box.transform.localRotation = Quaternion.identity;

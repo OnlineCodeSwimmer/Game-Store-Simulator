@@ -1,0 +1,2 @@
+Cube.016 now uses the Blender-repaired Cube017_Flat mesh.
+The original prefab backup remains in Assets/Prefab/Shelf/Backup/Cube016_Original.prefab.

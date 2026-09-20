@@ -1,0 +1,8 @@
+Cube016_Flat Blender repair report
+Frame retained: Cube016_Flat
+Shelf child retained: Cube017_Flat
+All four shelf panels retained; each top surface was rebuilt parallel to its bottom surface.
+Shelf 1: before bottom=0.000000 deg top=3.953731 deg; after bottom=0.000000 deg top=-0.000002 deg; thickness=0.081878
+Shelf 2: before bottom=0.000000 deg top=3.953731 deg; after bottom=0.000000 deg top=-0.000000 deg; thickness=0.081878
+Shelf 3: before bottom=0.000000 deg top=3.953733 deg; after bottom=0.000000 deg top=-0.000004 deg; thickness=0.081878
+Shelf 4: before bottom=0.000000 deg top=3.953729 deg; after bottom=0.000000 deg top=-0.000000 deg; thickness=0.081878

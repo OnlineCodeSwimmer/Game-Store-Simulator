@@ -1,0 +1,6 @@
+Cube.016 shelf levelling report
+The four wedge-shaped shelf tops were rebuilt as constant-thickness horizontal slabs.
+Shelf 1: bottom -0.0000 deg, top 3.9537 deg -> 0 deg
+Shelf 2: bottom -0.0000 deg, top 3.9537 deg -> 0 deg
+Shelf 3: bottom -0.0000 deg, top 3.9537 deg -> 0 deg
+Shelf 4: bottom -0.0000 deg, top 3.9537 deg -> 0 deg

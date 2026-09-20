@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb492d0f00624c4288339ca37b98198, type: 3}
+  m_Name: The Knight's Promise
+  m_EditorClassIdentifier: Assembly-CSharp::StockData
+  stockId: 00004
+  stockName: The Knight's Promise
+  stockType: 0
+  prefab: {fileID: 662138001575688847, guid: 6e5c80973272ad64b934577023360385, type: 3}
+  purchasePrice: 4
+  defaultSellPrice: 8
+  productIcon: {fileID: 21300000, guid: 987e77cac1544ab4849a952f6918fd67, type: 3}

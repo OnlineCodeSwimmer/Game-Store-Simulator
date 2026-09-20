@@ -64,8 +64,8 @@ public class Customer : MonoBehaviour
 
 
     //Move
-    public Transform storeDestination;
-    public Transform exitDestination;
+    private Transform storeDestination;
+    private Transform exitDestination;
 
     //Queue
     private Transform queueLookTarget;
@@ -81,8 +81,34 @@ public class Customer : MonoBehaviour
     }
 
 
-    private void OnEnable()
+    private void Update()
     {
+        ExecuteState();
+        animator.SetFloat("MoveSpeed", navAgent.velocity.magnitude);
+        UpdateQueueFacing();
+    }
+
+
+    //Spawn Init
+    public void SpawnAndShop( Vector3 startPosition,Quaternion startRotation,Transform newStoreDestination,Transform newExitDestination)
+    {
+        StopAllCoroutines();
+
+        storeDestination = newStoreDestination;
+        exitDestination = newExitDestination;
+
+        queueLookTarget = null;
+        targetShelf = null;
+        targetShoppingItem = null;
+
+        cash.SetActive(false);
+
+        transform.SetParent(null, true);
+
+        navAgent.enabled = true;
+        navAgent.Warp(startPosition);
+        transform.SetPositionAndRotation(startPosition, startRotation);
+
         GenerateShoppingList();
 
         currentState = CustomerState.GoingToStore;
@@ -90,12 +116,8 @@ public class Customer : MonoBehaviour
     }
 
 
-    private void Update()
-    {
-        ExecuteState();
-        animator.SetFloat("MoveSpeed", navAgent.velocity.magnitude);
-        UpdateQueueFacing();
-    }
+
+
 
 
     //Action Logic
@@ -147,7 +169,7 @@ public class Customer : MonoBehaviour
 
             case CustomerState.GoingToExit:
                 StopWalking();
-                gameObject.SetActive(false);
+                PoolManager.instance.Recycle(gameObject);
                 break;
         }
     }

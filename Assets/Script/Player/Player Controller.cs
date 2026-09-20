@@ -323,7 +323,7 @@ public class PlayerController : MonoBehaviour
             if (pickItem.TryGetComponent(out FacilityCardboardBox facilityBox))
             {
                 heldFacilityBox = facilityBox;
-                GameObject facilityObject = PoolManager.instance.Get(heldFacilityBox.facilityData.prefab.name);
+                GameObject facilityObject = PoolManager.instance.Get(heldFacilityBox.facilityData.prefab);
                 facilityObject.transform.SetParent(null);
                 facilityObject.transform.rotation = Quaternion.identity;
 

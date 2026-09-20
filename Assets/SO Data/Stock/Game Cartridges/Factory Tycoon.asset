@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb492d0f00624c4288339ca37b98198, type: 3}
+  m_Name: Factory Tycoon
+  m_EditorClassIdentifier: Assembly-CSharp::StockData
+  stockId: 00003
+  stockName: Factory Tycoon
+  stockType: 0
+  prefab: {fileID: 2187778645249622662, guid: b553998bf0e4707428f87ee5d6dee8ec, type: 3}
+  purchasePrice: 6
+  defaultSellPrice: 12
+  productIcon: {fileID: 21300000, guid: 31c1de1bed2846f3a7d46a2a7475f055, type: 3}

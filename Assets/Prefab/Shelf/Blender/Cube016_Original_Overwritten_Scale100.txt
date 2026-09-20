@@ -1,0 +1,4 @@
+Applied Cube017_Flat to Cube.016 with Unity import Global Scale 100.
+Original mesh bounds: (2.74, 0.78, 1.77)
+Fixed mesh bounds: (2.74, 0.78, 1.77)
+Bounds ratios: (1.0000, 1.0000, 1.0000)

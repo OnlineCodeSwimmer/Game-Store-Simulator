@@ -3,6 +3,10 @@ using UnityEngine;
 
 public class CheckoutStockListUI : MonoBehaviour
 {
+    //Prefab
+    public GameObject stockRowPrefab;
+
+
 
     private List<CheckoutStockRowInformaiton> stockRows = new List<CheckoutStockRowInformaiton>();
     public void AddStock(StockData stockData)
@@ -16,7 +20,7 @@ public class CheckoutStockListUI : MonoBehaviour
             }
         }
 
-        GameObject stockRowObject = PoolManager.instance.Get("One Stock Information");
+        GameObject stockRowObject = PoolManager.instance.Get(stockRowPrefab);
 
         stockRowObject.transform.SetParent(transform,false);
 
