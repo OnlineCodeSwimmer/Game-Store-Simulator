@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class PoolManager : MonoBehaviour
 {
-    //Prefabs Store
-    [Header("Prefabs Store")]
+    //Prefabs Data
+    [Header("Prefabs Data")]
     private Dictionary<GameObject, List<GameObject>> pools = new Dictionary<GameObject, List<GameObject>>();
 
 
