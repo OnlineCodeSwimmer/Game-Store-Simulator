@@ -16,9 +16,7 @@ public class Facility : MonoBehaviour
     private MeshRenderer[] meshRenderers;
     private Material[][] originalMaterials; //Since each material may have multiple material slots, a two‑dimensional array is adopted.
 
-    //Collider
-    [Header("Customer Stand")]
-    public BoxCollider customerArea;
+
 
     private void Start()
     {
@@ -56,8 +54,10 @@ public class Facility : MonoBehaviour
             facilityHUDs[i].enabled = visible;
         }
     }
-    public void SetGhost(bool showGhost)
+    public virtual void SetGhost(bool showGhost)
     {
+        enabled = !showGhost;
+
         if (showGhost)
         {
             MeshRenderInit();
@@ -85,24 +85,7 @@ public class Facility : MonoBehaviour
         }
     }
 
-    //Shopping Area
-    public Vector3 GetRandomCustomerPosition()
-    {
-        Vector3 center = customerArea.center;
-        Vector3 size = customerArea.size;
 
-        float randomX = Random.Range( center.x - size.x / 2,center.x + size.x / 2);
-        float randomZ = Random.Range(center.z - size.z / 2,center.z + size.z / 2);
-        Vector3 localPosition = new Vector3( randomX, center.y,randomZ);
-        Vector3 worldPosition =customerArea.transform.TransformPoint(localPosition);
-        worldPosition.y = 1f;
-
-        int walkableArea =NavMesh.GetAreaFromName("Walkable");
-        int walkableMask = 1 << walkableArea;
-
-        NavMesh.SamplePosition(worldPosition,out NavMeshHit hit,0.8f, walkableMask);
-        return hit.position;
-    }
 }
 
 

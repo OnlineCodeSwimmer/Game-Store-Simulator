@@ -2804,17 +2804,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Customer
   currentState: 0
   purchasableStocks:
-  - {fileID: 11400000, guid: 3a00944182386324da13debdbf0ce1a0, type: 2}
+  - {fileID: 11400000, guid: 4b67c74d5cdb4a349ba341fe33fcc070, type: 2}
+  - {fileID: 11400000, guid: e8360a7641304b65bce4502e1ca37574, type: 2}
+  - {fileID: 11400000, guid: 433ea0b9599f45828ac43efbf04c4461, type: 2}
+  - {fileID: 11400000, guid: 3590ef1832974e97ae52cbb77e668461, type: 2}
+  - {fileID: 11400000, guid: a235074664d24abaa4a599f17ed487d6, type: 2}
   - {fileID: 11400000, guid: bea83d469c271d84589677a6e480ac4c, type: 2}
+  - {fileID: 11400000, guid: 5869e8137da14b08854b6a09cda41aef, type: 2}
+  - {fileID: 11400000, guid: 3a00944182386324da13debdbf0ce1a0, type: 2}
   minProductKinds: 1
   maxProductKinds: 3
   minProductAmount: 2
-  maxProductAmount: 3
+  maxProductAmount: 4
   fixedPurchaseStocks:
   - {fileID: 11400000, guid: bea83d469c271d84589677a6e480ac4c, type: 2}
   cash: {fileID: 1937797564579651610}
-  storeDestination: {fileID: 0}
-  exitDestination: {fileID: 0}
+  arcadeNeedChance: 0.25
+  shoppingAfterArcadeChance: 0.5
+  arcadeDesirePool:
+  - {fileID: 11400000, guid: d6470ba806c8fb44d99bc3f752c813e0, type: 2}
+  - {fileID: 11400000, guid: 3c8615ef00208294287d3e244d624e9b, type: 2}
+  - {fileID: 11400000, guid: ba53bd2b81b5f8849b2954b2a2be7643, type: 2}
+  wanderDuration: 30
+  wanderRadius: 20
+  wanderPauseTime: 1
 --- !u!1 &8030328823340163409
 GameObject:
   m_ObjectHideFlags: 0

@@ -197,6 +197,12 @@ public class PlayerController : MonoBehaviour
 
     private void Jump(InputAction.CallbackContext context)
     {
+        //Avoid Jumping is not restricted
+        Bounds bounds = GetComponent<CapsuleCollider>().bounds;
+        Vector3 rayStart = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+
+        if (!Physics.Raycast(rayStart, Vector3.down, 0.1f, planeLayer, QueryTriggerInteraction.Ignore)) return;
+
         rb.AddForce(transform.up * jumpforce, ForceMode.Impulse);
     }
 

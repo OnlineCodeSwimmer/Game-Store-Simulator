@@ -1,0 +1,653 @@
+{
+  "model": "Card_Pack_Display_Rack_Low_Base_6x5",
+  "cabinetHeightOld": 0.91,
+  "cabinetHeightNew": 0.546,
+  "cabinetReductionPercent": 40,
+  "displayTranslationZ": -0.364,
+  "displayShapeMaxError": 5.960464477539063e-8,
+  "widthHeightDepthMeters": [
+    0.6800000071525574,
+    0.8859277367591858,
+    0.43950000405311584
+  ],
+  "slotCount": 30,
+  "meshCount": 5,
+  "triangles": 4704,
+  "nonManifoldEdges": 0,
+  "degenerateTriangles": 0,
+  "groundZ": 0,
+  "componentChanges": [
+    {
+      "material": "Wide_Cabinet_Body",
+      "mode": "shorten_carcass_keep_bottom",
+      "oldMinZ": 0.041999995708465576,
+      "oldMaxZ": 0.8840000033378601,
+      "newMinZ": 0.041999995708465576,
+      "newMaxZ": 0.52000000333786
+    },
+    {
+      "material": "Wide_Cabinet_Trim",
+      "mode": "translate_top_cap_keep_thickness",
+      "oldMinZ": 0.8859999775886536,
+      "oldMaxZ": 0.9100000262260437,
+      "newMinZ": 0.5219999775886536,
+      "newMaxZ": 0.5460000262260437
+    },
+    {
+      "material": "Wide_Cabinet_Trim",
+      "mode": "shorten_doors_keep_bottom",
+      "oldMinZ": 0.0690000057220459,
+      "oldMaxZ": 0.8589999675750732,
+      "newMinZ": 0.0690000057220459,
+      "newMaxZ": 0.49499996757507325
+    },
+    {
+      "material": "Wide_Cabinet_Trim",
+      "mode": "shorten_doors_keep_bottom",
+      "oldMinZ": 0.0690000057220459,
+      "oldMaxZ": 0.8589999675750732,
+      "newMinZ": 0.0690000057220459,
+      "newMaxZ": 0.49499996757507325
+    },
+    {
+      "material": "Wide_Rubber_And_Pulls",
+      "mode": "keep_feet_and_plinth",
+      "oldMinZ": 0.006999999284744263,
+      "oldMaxZ": 0.050999999046325684,
+      "newMinZ": 0.006999999284744263,
+      "newMaxZ": 0.050999999046325684
+    },
+    {
+      "material": "Wide_Rubber_And_Pulls",
+      "mode": "reposition_pulls_keep_dimensions",
+      "oldMinZ": 0.6169999837875366,
+      "oldMaxZ": 0.6829999685287476,
+      "newMinZ": 0.3569999933242798,
+      "newMaxZ": 0.4229999780654907
+    },
+    {
+      "material": "Wide_Rubber_And_Pulls",
+      "mode": "reposition_pulls_keep_dimensions",
+      "oldMinZ": 0.6169999837875366,
+      "oldMaxZ": 0.6829999685287476,
+      "newMinZ": 0.3569999933242798,
+      "newMaxZ": 0.4229999780654907
+    },
+    {
+      "material": "Wide_Rubber_And_Pulls",
+      "mode": "keep_feet_and_plinth",
+      "oldMinZ": 0,
+      "oldMaxZ": 0.0139999995008111,
+      "newMinZ": 0,
+      "newMaxZ": 0.0139999995008111
+    },
+    {
+      "material": "Wide_Rubber_And_Pulls",
+      "mode": "keep_feet_and_plinth",
+      "oldMinZ": 0,
+      "oldMaxZ": 0.0139999995008111,
+      "newMinZ": 0,
+      "newMaxZ": 0.0139999995008111
+    },
+    {
+      "material": "Wide_Rubber_And_Pulls",
+      "mode": "keep_feet_and_plinth",
+      "oldMinZ": 0,
+      "oldMaxZ": 0.0139999995008111,
+      "newMinZ": 0,
+      "newMaxZ": 0.0139999995008111
+    },
+    {
+      "material": "Wide_Rubber_And_Pulls",
+      "mode": "keep_feet_and_plinth",
+      "oldMinZ": 0,
+      "oldMaxZ": 0.0139999995008111,
+      "newMinZ": 0,
+      "newMaxZ": 0.0139999995008111
+    }
+  ],
+  "productsExported": false,
+  "originalPreserved": true,
+  "slots": [
+    {
+      "name": "Slot_R01_C01",
+      "blenderPosition": [
+        -0.24500000476837158,
+        0.03247470036149025,
+        0.6196888089179993
+      ],
+      "unityPositionAtImportScale2": [
+        0.49000000953674316,
+        1.2393776178359985,
+        -0.0649494007229805
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R01_C02",
+      "blenderPosition": [
+        -0.1469999998807907,
+        0.03247470036149025,
+        0.6196888089179993
+      ],
+      "unityPositionAtImportScale2": [
+        0.2939999997615814,
+        1.2393776178359985,
+        -0.0649494007229805
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R01_C03",
+      "blenderPosition": [
+        -0.04899999871850014,
+        0.03247470036149025,
+        0.6196888089179993
+      ],
+      "unityPositionAtImportScale2": [
+        0.09799999743700027,
+        1.2393776178359985,
+        -0.0649494007229805
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R01_C04",
+      "blenderPosition": [
+        0.04899999871850014,
+        0.03247470036149025,
+        0.6196888089179993
+      ],
+      "unityPositionAtImportScale2": [
+        -0.09799999743700027,
+        1.2393776178359985,
+        -0.0649494007229805
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R01_C05",
+      "blenderPosition": [
+        0.1469999998807907,
+        0.03247470036149025,
+        0.6196888089179993
+      ],
+      "unityPositionAtImportScale2": [
+        -0.2939999997615814,
+        1.2393776178359985,
+        -0.0649494007229805
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R01_C06",
+      "blenderPosition": [
+        0.24500000476837158,
+        0.03247470036149025,
+        0.6196888089179993
+      ],
+      "unityPositionAtImportScale2": [
+        -0.49000000953674316,
+        1.2393776178359985,
+        -0.0649494007229805
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R02_C01",
+      "blenderPosition": [
+        -0.24500000476837158,
+        0.0864747017621994,
+        0.6686888337135315
+      ],
+      "unityPositionAtImportScale2": [
+        0.49000000953674316,
+        1.337377667427063,
+        -0.1729494035243988
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R02_C02",
+      "blenderPosition": [
+        -0.1469999998807907,
+        0.0864747017621994,
+        0.6686888337135315
+      ],
+      "unityPositionAtImportScale2": [
+        0.2939999997615814,
+        1.337377667427063,
+        -0.1729494035243988
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R02_C03",
+      "blenderPosition": [
+        -0.04899999871850014,
+        0.0864747017621994,
+        0.6686888337135315
+      ],
+      "unityPositionAtImportScale2": [
+        0.09799999743700027,
+        1.337377667427063,
+        -0.1729494035243988
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R02_C04",
+      "blenderPosition": [
+        0.04899999871850014,
+        0.0864747017621994,
+        0.6686888337135315
+      ],
+      "unityPositionAtImportScale2": [
+        -0.09799999743700027,
+        1.337377667427063,
+        -0.1729494035243988
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R02_C05",
+      "blenderPosition": [
+        0.1469999998807907,
+        0.0864747017621994,
+        0.6686888337135315
+      ],
+      "unityPositionAtImportScale2": [
+        -0.2939999997615814,
+        1.337377667427063,
+        -0.1729494035243988
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R02_C06",
+      "blenderPosition": [
+        0.24500000476837158,
+        0.0864747017621994,
+        0.6686888337135315
+      ],
+      "unityPositionAtImportScale2": [
+        -0.49000000953674316,
+        1.337377667427063,
+        -0.1729494035243988
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R03_C01",
+      "blenderPosition": [
+        -0.24500000476837158,
+        0.14047470688819885,
+        0.7176888585090637
+      ],
+      "unityPositionAtImportScale2": [
+        0.49000000953674316,
+        1.4353777170181274,
+        -0.2809494137763977
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R03_C02",
+      "blenderPosition": [
+        -0.1469999998807907,
+        0.14047470688819885,
+        0.7176888585090637
+      ],
+      "unityPositionAtImportScale2": [
+        0.2939999997615814,
+        1.4353777170181274,
+        -0.2809494137763977
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R03_C03",
+      "blenderPosition": [
+        -0.04899999871850014,
+        0.14047470688819885,
+        0.7176888585090637
+      ],
+      "unityPositionAtImportScale2": [
+        0.09799999743700027,
+        1.4353777170181274,
+        -0.2809494137763977
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R03_C04",
+      "blenderPosition": [
+        0.04899999871850014,
+        0.14047470688819885,
+        0.7176888585090637
+      ],
+      "unityPositionAtImportScale2": [
+        -0.09799999743700027,
+        1.4353777170181274,
+        -0.2809494137763977
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R03_C05",
+      "blenderPosition": [
+        0.1469999998807907,
+        0.14047470688819885,
+        0.7176888585090637
+      ],
+      "unityPositionAtImportScale2": [
+        -0.2939999997615814,
+        1.4353777170181274,
+        -0.2809494137763977
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R03_C06",
+      "blenderPosition": [
+        0.24500000476837158,
+        0.14047470688819885,
+        0.7176888585090637
+      ],
+      "unityPositionAtImportScale2": [
+        -0.49000000953674316,
+        1.4353777170181274,
+        -0.2809494137763977
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R04_C01",
+      "blenderPosition": [
+        -0.24500000476837158,
+        0.1944746971130371,
+        0.766688883304596
+      ],
+      "unityPositionAtImportScale2": [
+        0.49000000953674316,
+        1.533377766609192,
+        -0.3889493942260742
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R04_C02",
+      "blenderPosition": [
+        -0.1469999998807907,
+        0.1944746971130371,
+        0.766688883304596
+      ],
+      "unityPositionAtImportScale2": [
+        0.2939999997615814,
+        1.533377766609192,
+        -0.3889493942260742
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R04_C03",
+      "blenderPosition": [
+        -0.04899999871850014,
+        0.1944746971130371,
+        0.766688883304596
+      ],
+      "unityPositionAtImportScale2": [
+        0.09799999743700027,
+        1.533377766609192,
+        -0.3889493942260742
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R04_C04",
+      "blenderPosition": [
+        0.04899999871850014,
+        0.1944746971130371,
+        0.766688883304596
+      ],
+      "unityPositionAtImportScale2": [
+        -0.09799999743700027,
+        1.533377766609192,
+        -0.3889493942260742
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R04_C05",
+      "blenderPosition": [
+        0.1469999998807907,
+        0.1944746971130371,
+        0.766688883304596
+      ],
+      "unityPositionAtImportScale2": [
+        -0.2939999997615814,
+        1.533377766609192,
+        -0.3889493942260742
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R04_C06",
+      "blenderPosition": [
+        0.24500000476837158,
+        0.1944746971130371,
+        0.766688883304596
+      ],
+      "unityPositionAtImportScale2": [
+        -0.49000000953674316,
+        1.533377766609192,
+        -0.3889493942260742
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R05_C01",
+      "blenderPosition": [
+        -0.24500000476837158,
+        0.24847470223903656,
+        0.8156887888908386
+      ],
+      "unityPositionAtImportScale2": [
+        0.49000000953674316,
+        1.6313775777816772,
+        -0.4969494044780731
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R05_C02",
+      "blenderPosition": [
+        -0.1469999998807907,
+        0.24847470223903656,
+        0.8156887888908386
+      ],
+      "unityPositionAtImportScale2": [
+        0.2939999997615814,
+        1.6313775777816772,
+        -0.4969494044780731
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R05_C03",
+      "blenderPosition": [
+        -0.04899999871850014,
+        0.24847470223903656,
+        0.8156887888908386
+      ],
+      "unityPositionAtImportScale2": [
+        0.09799999743700027,
+        1.6313775777816772,
+        -0.4969494044780731
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R05_C04",
+      "blenderPosition": [
+        0.04899999871850014,
+        0.24847470223903656,
+        0.8156887888908386
+      ],
+      "unityPositionAtImportScale2": [
+        -0.09799999743700027,
+        1.6313775777816772,
+        -0.4969494044780731
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R05_C05",
+      "blenderPosition": [
+        0.1469999998807907,
+        0.24847470223903656,
+        0.8156887888908386
+      ],
+      "unityPositionAtImportScale2": [
+        -0.2939999997615814,
+        1.6313775777816772,
+        -0.4969494044780731
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Slot_R05_C06",
+      "blenderPosition": [
+        0.24500000476837158,
+        0.24847470223903656,
+        0.8156887888908386
+      ],
+      "unityPositionAtImportScale2": [
+        -0.49000000953674316,
+        1.6313775777816772,
+        -0.4969494044780731
+      ],
+      "unityRotation": [
+        -12,
+        0,
+        0
+      ]
+    }
+  ]
+}

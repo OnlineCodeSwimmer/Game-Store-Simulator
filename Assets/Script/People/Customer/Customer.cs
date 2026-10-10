@@ -29,6 +29,9 @@ public class Customer : MonoBehaviour
         Idle,
         GoingToStore,
         Shopping,
+        Wandering,
+        GoingToArcade,
+        PlayingArcade,
         GoingToQueue,
         GoingToExit
 
@@ -62,6 +65,18 @@ public class Customer : MonoBehaviour
     public GameObject cash;
     private Transform stockStoragePoint;
 
+    //Play Arcade Variable
+    [Header("Arcade Intention")]
+    public float arcadeNeedChance = 0.25f;
+    public float shoppingAfterArcadeChance = 0.5f;
+    private Arcade targetArcadeMachine;
+    public FacilityData[] arcadeDesirePool;
+
+    //Wandering
+    [Header(("Wandering Setting"))]
+    public float wanderDuration = 30f;
+    public float wanderRadius = 20f;
+    public float wanderPauseTime = 1f;
 
     //Move
     private Transform storeDestination;
@@ -123,7 +138,8 @@ public class Customer : MonoBehaviour
     //Action Logic
     private void ExecuteState()
     {
-        if (currentState == CustomerState.Idle) return;
+        if (currentState == CustomerState.Wandering) return;
+        if (currentState == CustomerState.Idle || currentState == CustomerState.PlayingArcade) return;
         if (navAgent.pathPending) return;
 
         if (navAgent.remainingDistance <= navAgent.stoppingDistance)
@@ -137,6 +153,19 @@ public class Customer : MonoBehaviour
         switch (currentState)
         {
             case CustomerState.GoingToStore:
+
+                if (!HasFacility())
+                {
+                    GoToExit();
+                    break;
+                }
+
+                if (Random.value < arcadeNeedChance && TryGoToArcade())
+                {
+                    break;
+                }
+
+
                 ShelfSpace shelf = FindTargetShelf();
 
                 if (shelf != null)
@@ -145,15 +174,29 @@ public class Customer : MonoBehaviour
                 }
                 else
                 {
-                    GoToExit();
+                    StartCoroutine(WanderInStore());
                 }
-
                 break;
 
             case CustomerState.Shopping:
                 StopWalking();
                 FaceTargetShelf();
                 StartCoroutine(WaitAtShelf());
+                break;
+
+            case CustomerState.GoingToArcade:
+
+                StopWalking();
+
+                //Turn to Arcade
+                navAgent.updateRotation = false;
+                Vector3 direction = targetArcadeMachine.transform.position - transform.position;
+                direction.y = 0f;
+                transform.rotation = Quaternion.LookRotation(direction);
+
+                currentState = CustomerState.PlayingArcade;
+                StartCoroutine(targetArcadeMachine.PlayGame(this));
+
                 break;
 
             case CustomerState.GoingToQueue:
@@ -177,7 +220,7 @@ public class Customer : MonoBehaviour
     private void GoToShelf(ShelfSpace shelf)
     {
         targetShelf = shelf;
-        Facility facility = targetShelf.GetComponentInParent<Facility>();
+        Shelf facility = targetShelf.GetComponentInParent<Shelf>();
         Vector3 shelfPosition = facility.GetRandomCustomerPosition();
         WalkTo(shelfPosition);
         currentState = CustomerState.Shopping;
@@ -261,6 +304,8 @@ public class Customer : MonoBehaviour
         {
             foreach (ShelfSpace shelf in shelves)
             {
+                if (!shelf.GetComponentInParent<Facility>().enabled) continue; //Items on the shelf cannot be purchased even if they are in preview status.StoreWalkableStoreWalkableStoreWalkableStoreWalkableStoreWalkable
+
                 if (shelf.currentStockBasicData == shoppingItem.stockData)
                 {
                     if (shelf.currentStockAmount > 0)
@@ -338,6 +383,126 @@ public class Customer : MonoBehaviour
         List<GameObject> stocks = new List<GameObject>(takenStocks);
         takenStocks.Clear();
         return stocks;
+    }
+
+    //Playing Arcade
+    private bool TryGoToArcade()
+    {
+        if (arcadeDesirePool.Length == 0) return false;
+
+        int randomIndex = Random.Range(0, arcadeDesirePool.Length);
+        FacilityData desiredArcade = arcadeDesirePool[randomIndex];
+
+        Arcade[] machines = FindObjectsByType<Arcade>(FindObjectsSortMode.None);
+        
+        foreach (Arcade machine in machines)
+        {
+            if (machine.facilityData != desiredArcade) continue;
+            if (!machine.enabled || machine.isOccupied) continue;
+
+            machine.isOccupied = true;
+            targetArcadeMachine = machine;
+
+            WalkTo(machine.customerPoint.position);
+
+            currentState = CustomerState.GoingToArcade;
+
+            return true;
+        }
+
+        return false;
+    }
+
+    public void FinishPlayingArcade()
+    {
+        targetArcadeMachine = null;
+
+        if (Random.value >= shoppingAfterArcadeChance)
+        {
+            GoToExit();
+            return;
+        }
+
+        ShelfSpace shelf = FindTargetShelf();
+
+        if (shelf != null)
+        {
+            GoToShelf(shelf);
+        }
+        else
+        {
+            GoToExit();
+        }
+    }
+
+
+    //Wandering
+
+    private IEnumerator WanderInStore()
+    {
+
+        StopWalking();
+        currentState = CustomerState.Wandering;
+
+        float endTime = Time.time + wanderDuration;
+
+        //Lock the pathfinding range to the store area
+        int originalAreaMask = navAgent.areaMask;
+        int storeMask = 1 << NavMesh.GetAreaFromName("StoreWalkable");
+        navAgent.areaMask = storeMask;
+
+        NavMeshPath path = new NavMeshPath();
+        bool hasWanderDestination = false;
+        
+
+        while (Time.time < endTime)
+        {
+            if (!navAgent.pathPending && (!navAgent.hasPath || navAgent.remainingDistance <= navAgent.stoppingDistance))
+            {
+                //Stop for a moment at the destination.
+                if (hasWanderDestination)
+                {
+                    hasWanderDestination = false;
+                    navAgent.isStopped = true;
+                    navAgent.ResetPath();
+
+                    float pauseTime = Mathf.Min(wanderPauseTime, endTime - Time.time);
+                    yield return new WaitForSeconds(pauseTime);
+
+                    if (Time.time >= endTime) break;
+                }
+
+
+
+                Vector2 offset = Random.insideUnitCircle * wanderRadius;
+                Vector3 randomPosition = navAgent.nextPosition + new Vector3(offset.x, 0f, offset.y);
+
+                if (NavMesh.SamplePosition(randomPosition, out NavMeshHit hit, 1f, storeMask))
+                {
+                    if (navAgent.CalculatePath(hit.position, path) && path.status == NavMeshPathStatus.PathComplete)
+                    {
+                        WalkTo(hit.position);
+                        hasWanderDestination = true;
+                    }
+                }
+            }
+            yield return null;
+        }
+
+        navAgent.areaMask = originalAreaMask;
+        GoToExit();
+    }
+
+    private bool HasFacility()
+    {
+        Facility[] facilities = FindObjectsByType<Facility>(FindObjectsSortMode.None);
+
+        foreach (Facility facility in facilities)
+        {
+            if (facility.enabled) return true;
+        }
+
+        return false;
     }
 
 

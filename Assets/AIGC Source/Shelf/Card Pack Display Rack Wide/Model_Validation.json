@@ -1,0 +1,26 @@
+{
+  "model": "Card_Pack_Display_Rack_Wide_6x5",
+  "columns": 6,
+  "tiers": 5,
+  "slotCount": 30,
+  "meshCount": 5,
+  "triangles": 4704,
+  "nonManifoldEdges": 0,
+  "degenerateTriangles": 0,
+  "widthHeightDepthMeters": [
+    0.6800000071525574,
+    1.2499277591705322,
+    0.43950000405311584
+  ],
+  "groundZ": 0,
+  "upperRackWidth": 0.5960000000000001,
+  "cabinetWidth": 0.68,
+  "assumedPackDimensionsMeters": [
+    0.075,
+    0.12,
+    0.0035
+  ],
+  "priorScenePreserved": true,
+  "productsExported": false
+}
+

@@ -1,0 +1,59 @@
+fileFormatVersion: 2
+guid: 7a52a8036f19c2008794dd094cf1a9e8
+ModelImporter:
+  serializedVersion: 24200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wide_Acrylic_Clear
+    second: {fileID: 2100000, guid: a615e50548bf2bbe77f04f430c23f201, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wide_Acrylic_Edges
+    second: {fileID: 2100000, guid: e7dad31c9da09659f6bd19ad93befa82, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wide_Cabinet_Body
+    second: {fileID: 2100000, guid: 28fe5da7cd8822b7e5f6b9e3095c4ab0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wide_Cabinet_Trim
+    second: {fileID: 2100000, guid: 5b30170319bb5637d2fdb18b8a0783fe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wide_Rubber_And_Pulls
+    second: {fileID: 2100000, guid: 66ff4efc6d557bdcbcf1113f97773f25, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    importAnimation: 0
+  meshes:
+    globalScale: 2
+    meshCompression: 0
+    addColliders: 0
+    useFileUnits: 1
+    useFileScale: 1
+    preserveHierarchy: 1
+    isReadable: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    keepQuads: 0
+    indexFormat: 0
+    normalImportMode: 0
+    tangentImportMode: 3
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+  importAnimation: 0
+  userData: Wide redesign; kept original height; project-scale import 2
+  assetBundleName: 
+  assetBundleVariant: 
+
