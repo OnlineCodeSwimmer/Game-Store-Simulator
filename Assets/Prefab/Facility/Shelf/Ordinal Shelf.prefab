@@ -67,7 +67,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 00000000010000000200000003000000
+  allowStockTtype: 00000000
   maxStockAmount: 6
   placePointYOffset: -0.03
   placePointZOffset: -0.03
@@ -140,7 +140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 00000000010000000200000003000000
+  allowStockTtype: 00000000
   maxStockAmount: 6
   placePointYOffset: -0.03
   placePointZOffset: -0.03
@@ -213,7 +213,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 00000000010000000200000003000000
+  allowStockTtype: 00000000
   maxStockAmount: 6
   placePointYOffset: -0.03
   placePointZOffset: -0.03
@@ -286,7 +286,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 00000000010000000200000003000000
+  allowStockTtype: 00000000
   maxStockAmount: 6
   placePointYOffset: -0.03
   placePointZOffset: -0.03
@@ -359,7 +359,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 00000000010000000200000003000000
+  allowStockTtype: 00000000
   maxStockAmount: 6
   placePointYOffset: -0.03
   placePointZOffset: -0.03
@@ -526,7 +526,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 00000000010000000200000003000000
+  allowStockTtype: 00000000
   maxStockAmount: 6
   placePointYOffset: -0.03
   placePointZOffset: -0.03
@@ -599,7 +599,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 00000000010000000200000003000000
+  allowStockTtype: 00000000
   maxStockAmount: 6
   placePointYOffset: -0.03
   placePointZOffset: -0.03
@@ -860,7 +860,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 00000000010000000200000003000000
+  allowStockTtype: 00000000
   maxStockAmount: 6
   placePointYOffset: -0.03
   placePointZOffset: -0.03
@@ -933,7 +933,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 00000000010000000200000003000000
+  allowStockTtype: 00000000
   maxStockAmount: 6
   placePointYOffset: -0.03
   placePointZOffset: -0.03
@@ -1006,7 +1006,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 00000000010000000200000003000000
+  allowStockTtype: 00000000
   maxStockAmount: 6
   placePointYOffset: -0.03
   placePointZOffset: -0.03
@@ -1079,7 +1079,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 00000000010000000200000003000000
+  allowStockTtype: 00000000
   maxStockAmount: 6
   placePointYOffset: -0.03
   placePointZOffset: -0.03
@@ -1152,7 +1152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 00000000010000000200000003000000
+  allowStockTtype: 00000000
   maxStockAmount: 6
   placePointYOffset: -0.03
   placePointZOffset: -0.03
@@ -1447,7 +1447,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 00000000010000000200000003000000
+  allowStockTtype: 00000000
   maxStockAmount: 6
   placePointYOffset: -0.03
   placePointZOffset: -0.03
@@ -1520,7 +1520,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 00000000010000000200000003000000
+  allowStockTtype: 00000000
   maxStockAmount: 6
   placePointYOffset: -0.03
   placePointZOffset: -0.03
@@ -1593,7 +1593,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 00000000010000000200000003000000
+  allowStockTtype: 00000000
   maxStockAmount: 6
   placePointYOffset: -0.03
   placePointZOffset: -0.03
@@ -1666,7 +1666,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 00000000010000000200000003000000
+  allowStockTtype: 00000000
   maxStockAmount: 6
   placePointYOffset: -0.03
   placePointZOffset: -0.03

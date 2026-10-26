@@ -401,10 +401,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7907208274492828454}
   - component: {fileID: 1770242264572594498}
-  - component: {fileID: 3991591118990029819}
-  - component: {fileID: 1573360204542940416}
-  - component: {fileID: 1127895777981527007}
-  - component: {fileID: 5673326378908124170}
   m_Layer: 8
   m_Name: Action Arcade
   m_TagString: Untagged
@@ -458,90 +454,6 @@ MonoBehaviour:
   - {fileID: 2800000, guid: f81f580fd4954a343b53622e3a630236, type: 3}
   - {fileID: 2800000, guid: aff9842e2a2e4954a9cebe31f2e18ba1, type: 3}
   imageSwitchInterval: 1
---- !u!65 &3991591118990029819
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4641760129581728598}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.7308858, y: 0.5159335, z: 0.6840498}
-  m_Center: {x: -0.00000012509021, y: 0.2579667, z: -0.041587107}
---- !u!65 &1573360204542940416
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4641760129581728598}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.7308858, y: 1.4409033, z: 0.6433018}
-  m_Center: {x: -0.00000012509021, y: 1.2379472, z: -0.061960757}
---- !u!65 &1127895777981527007
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4641760129581728598}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.7308858, y: 0.5526047, z: 0.9000116}
-  m_Center: {x: -0.00000012509021, y: 0.76119894, z: 0.06639448}
---- !u!65 &5673326378908124170
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4641760129581728598}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.7308858, y: 0.32034278, z: 0.29287118}
-  m_Center: {x: -0.00000012509021, y: 1.8063754, z: 0.39441282}
 --- !u!1 &5022806553351488723
 GameObject:
   m_ObjectHideFlags: 0
@@ -717,7 +629,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!114 &5423527426014138902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1182,10 +1094,6 @@ GameObject:
   - component: {fileID: 1566049715147264903}
   - component: {fileID: 1480448107298436059}
   - component: {fileID: 9174026148117593130}
-  - component: {fileID: 4481019484958316943}
-  - component: {fileID: 1342148977936301040}
-  - component: {fileID: 3017400397047961145}
-  - component: {fileID: 842555123599369622}
   m_Layer: 0
   m_Name: ArcadeCabinet_01
   m_TagString: Untagged
@@ -1276,87 +1184,3 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &4481019484958316943
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8064263861721953793}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 0.0073088557, y: 0.005159335, z: 0.006840496}
-  m_Center: {x: 0, y: 0.0025796676, z: 0.0000041283665}
---- !u!65 &1342148977936301040
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8064263861721953793}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 0.0073088557, y: 0.014409034, z: 0.0064330157}
-  m_Center: {x: 0, y: 0.012379473, z: -0.00019960805}
---- !u!65 &3017400397047961145
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8064263861721953793}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 0.0073088557, y: 0.0055260467, z: 0.009000113}
-  m_Center: {x: 0, y: 0.00761199, z: 0.0010839439}
---- !u!65 &842555123599369622
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8064263861721953793}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 0.0073088557, y: 0.0032034277, z: 0.0029287108}
-  m_Center: {x: 0, y: 0.018063754, z: 0.0043641264}

@@ -83,7 +83,9 @@ public class Customer : MonoBehaviour
     private Transform exitDestination;
 
     //Queue
+    [Header("Queue")]
     private Transform queueLookTarget;
+    public float queueWaitDuration = 30f;
 
     //Base Component
     private Animator animator;
@@ -212,6 +214,14 @@ public class Customer : MonoBehaviour
 
             case CustomerState.GoingToExit:
                 StopWalking();
+
+                foreach (GameObject stock in takenStocks)
+                {
+                    PoolManager.instance.Recycle(stock);
+                }
+
+                takenStocks.Clear();
+
                 PoolManager.instance.Recycle(gameObject);
                 break;
         }
@@ -341,7 +351,7 @@ public class Customer : MonoBehaviour
 
         if (!joinQueue)
         {
-            GoToExit();
+            StartCoroutine(WanderInStore(true));
         }
     }
 
@@ -438,13 +448,14 @@ public class Customer : MonoBehaviour
 
     //Wandering
 
-    private IEnumerator WanderInStore()
+    private IEnumerator WanderInStore(bool waitForQueue = false)
     {
 
         StopWalking();
         currentState = CustomerState.Wandering;
 
-        float endTime = Time.time + wanderDuration;
+        float duration = waitForQueue ? queueWaitDuration : wanderDuration; //Check if it is at wait queue state
+        float endTime = Time.time + duration;
 
         //Lock the pathfinding range to the store area
         int originalAreaMask = navAgent.areaMask;
@@ -453,10 +464,23 @@ public class Customer : MonoBehaviour
 
         NavMeshPath path = new NavMeshPath();
         bool hasWanderDestination = false;
-        
+
+        float nextMoveTime = Time.time;//Inital short stop time 
+        Checkout checkoutQueue = GameManager.instance.checkOut;
+
 
         while (Time.time < endTime)
         {
+            //A spot in the team has opened up,immediately stop wandering and join the queue.
+            if (waitForQueue && checkoutQueue.customers.Count < checkoutQueue.queuePoints.Length)
+            {
+                navAgent.areaMask = originalAreaMask;
+                checkoutQueue.JoinQueue(this);
+                yield break;
+            }
+
+
+
             if (!navAgent.pathPending && (!navAgent.hasPath || navAgent.remainingDistance <= navAgent.stoppingDistance))
             {
                 //Stop for a moment at the destination.
@@ -466,23 +490,21 @@ public class Customer : MonoBehaviour
                     navAgent.isStopped = true;
                     navAgent.ResetPath();
 
-                    float pauseTime = Mathf.Min(wanderPauseTime, endTime - Time.time);
-                    yield return new WaitForSeconds(pauseTime);
-
-                    if (Time.time >= endTime) break;
+                    nextMoveTime = Time.time + wanderPauseTime;
                 }
 
-
-
-                Vector2 offset = Random.insideUnitCircle * wanderRadius;
-                Vector3 randomPosition = navAgent.nextPosition + new Vector3(offset.x, 0f, offset.y);
-
-                if (NavMesh.SamplePosition(randomPosition, out NavMeshHit hit, 1f, storeMask))
+                if (Time.time >= nextMoveTime)
                 {
-                    if (navAgent.CalculatePath(hit.position, path) && path.status == NavMeshPathStatus.PathComplete)
+                    Vector2 offset = Random.insideUnitCircle * wanderRadius;
+                    Vector3 randomPosition = navAgent.nextPosition + new Vector3(offset.x, 0f, offset.y);
+
+                    if (NavMesh.SamplePosition(randomPosition, out NavMeshHit hit, 1f, storeMask))
                     {
-                        WalkTo(hit.position);
-                        hasWanderDestination = true;
+                        if (navAgent.CalculatePath(hit.position, path) && path.status == NavMeshPathStatus.PathComplete)
+                        {
+                            WalkTo(hit.position);
+                            hasWanderDestination = true;
+                        }
                     }
                 }
             }

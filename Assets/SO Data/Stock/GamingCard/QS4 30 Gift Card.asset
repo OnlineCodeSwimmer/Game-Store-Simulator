@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb492d0f00624c4288339ca37b98198, type: 3}
+  m_Name: QS4 30 Gift Card
+  m_EditorClassIdentifier: Assembly-CSharp::StockData
+  stockId: 02005
+  stockName: QS4 $30 Gift Card
+  stockType: 2
+  prefab: {fileID: 458791358712138408, guid: 4aae68e4150ed7b4990cdb8ee1d6e94b, type: 3}
+  purchasePrice: 15
+  defaultSellPrice: 30
+  productIcon: {fileID: 21300000, guid: 86206efa48c6ba641b6a7d3ff8774acd, type: 3}

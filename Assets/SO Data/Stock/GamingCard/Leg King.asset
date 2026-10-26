@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb492d0f00624c4288339ca37b98198, type: 3}
+  m_Name: Leg King
+  m_EditorClassIdentifier: Assembly-CSharp::StockData
+  stockId: 02003
+  stockName: Leg King
+  stockType: 2
+  prefab: {fileID: 458791358712138408, guid: 6372357c6074de143869b74dcaa2020c, type: 3}
+  purchasePrice: 3
+  defaultSellPrice: 9
+  productIcon: {fileID: 21300000, guid: 71d32f23c0218024b9b58ba32a8b92f3, type: 3}

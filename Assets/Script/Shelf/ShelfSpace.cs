@@ -14,6 +14,8 @@ public class ShelfSpace : MonoBehaviour
     [Header("Place Point Variable")]
     public float placePointYOffset;
     public float placePointZOffset;
+    public Vector3 placePointRotation;
+    public bool useCustomPointRotation;
     private Transform[] placePoint;
 
     //Check Variable
@@ -60,7 +62,10 @@ public class ShelfSpace : MonoBehaviour
             currentStockBasicData = stockBasicData;
         }
 
-         shelfLable.Show(currentStockBasicData);
+         if(shelfLable!=null)
+        {
+            shelfLable.Show(currentStockBasicData);
+        }
 
         currentStockAmount++;
         return targetPoint;
@@ -89,6 +94,12 @@ public class ShelfSpace : MonoBehaviour
         {
             GameObject point = new GameObject($"Point{i+1}");
             point.transform.SetParent(transform);
+
+            if (useCustomPointRotation)
+            {
+                point.transform.rotation = Quaternion.Euler(placePointRotation);
+            }
+
             float positionZ = lastPoint + i * distance;
             point.transform.localPosition = new Vector3(col.center.x, col.center.y + placePointYOffset, positionZ);
             placePoint[i] = point.transform;
@@ -122,7 +133,11 @@ public class ShelfSpace : MonoBehaviour
         {
             currentStockBasicData = null;
             currentStockAmount = 0;
-            shelfLable.Hide();
+
+            if (shelfLable != null)
+            {
+                shelfLable.Hide();
+            }
         }
 
 

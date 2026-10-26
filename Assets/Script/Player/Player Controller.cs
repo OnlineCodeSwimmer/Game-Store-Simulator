@@ -705,6 +705,14 @@ public class PlayerController : MonoBehaviour
         float elapsedTime = 0f;
         itemIsMove = true;
 
+
+        //Prevent the card holder from deforming after being placed on the shelf
+        if (item.TryGetComponent<Stock>(out Stock stock))
+        {
+            item.transform.SetParent(null, true);
+            item.transform.localScale = stock.stockBasicData.prefab.transform.localScale;
+        }
+
         while (elapsedTime < itemMoveDuration)
         {
             elapsedTime += Time.deltaTime;

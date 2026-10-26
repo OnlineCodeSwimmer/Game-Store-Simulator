@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67978202b1170be4da6ebfd9320ac8c2, type: 3}
   m_Name: Action Arcade
   m_EditorClassIdentifier: Assembly-CSharp::FacilityData
-  facilityId: 00011
+  facilityId: 04003
   facilityName: Action Arcade
-  facilityIcon: {fileID: 21300000, guid: 4b5d9c2cd1ba4d9b9c6be50e38ba2d1f, type: 3}
+  facilityIcon: {fileID: 21300000, guid: d769a60b927fcea45a385b542e963f81, type: 3}
   purchasePrice: 150
   prefab: {fileID: 4641760129581728598, guid: 30f3ed644e4862d4c8d03a78c3559d37, type: 3}

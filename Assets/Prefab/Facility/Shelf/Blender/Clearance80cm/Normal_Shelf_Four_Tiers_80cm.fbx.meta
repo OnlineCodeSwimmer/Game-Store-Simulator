@@ -1,0 +1,43 @@
+fileFormatVersion: 2
+guid: efc8fe6b63c6146cef0c2113eee5547f
+ModelImporter:
+  serializedVersion: 24200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NormalShelf800_Frame_Material
+    second: {fileID: -3846018093981099296, guid: efd41b9a9c918754f882c4837d422da4, type: 3}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NormalShelf800_Boards_Material
+    second: {fileID: -6478536213147159724, guid: efd41b9a9c918754f882c4837d422da4, type: 3}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    importAnimation: 0
+  meshes:
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useFileUnits: 1
+    useFileScale: 1
+    preserveHierarchy: 1
+    isReadable: 1
+    weldVertices: 1
+    bakeAxisConversion: 0
+    keepQuads: 0
+    indexFormat: 0
+    normalImportMode: 0
+    tangentImportMode: 3
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+  importAnimation: 0
+  userData: Four tiers with 0.8 metre clearance; modeled in Blender; original Prefab pivot retained by baked mesh assets
+  assetBundleName: 
+  assetBundleVariant:

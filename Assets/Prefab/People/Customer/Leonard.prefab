@@ -332,6 +332,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bea83d469c271d84589677a6e480ac4c, type: 2}
   - {fileID: 11400000, guid: 5869e8137da14b08854b6a09cda41aef, type: 2}
   - {fileID: 11400000, guid: 3a00944182386324da13debdbf0ce1a0, type: 2}
+  - {fileID: 11400000, guid: 552a5fbd26ff60548846b0fd93383924, type: 2}
+  - {fileID: 11400000, guid: 96d529d3237c7394690f8dd400372e69, type: 2}
+  - {fileID: 11400000, guid: 1b52e62788d598d44a940cd907c1dc7d, type: 2}
   minProductKinds: 1
   maxProductKinds: 3
   minProductAmount: 2
@@ -348,6 +351,7 @@ MonoBehaviour:
   wanderDuration: 30
   wanderRadius: 20
   wanderPauseTime: 1
+  queueWaitDuration: 30
 --- !u!1 &1028191843860953332
 GameObject:
   m_ObjectHideFlags: 0

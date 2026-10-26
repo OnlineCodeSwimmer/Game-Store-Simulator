@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67978202b1170be4da6ebfd9320ac8c2, type: 3}
   m_Name: Fight Arcade
   m_EditorClassIdentifier: Assembly-CSharp::FacilityData
-  facilityId: 00010
+  facilityId: 04002
   facilityName: Fight Arcade
-  facilityIcon: {fileID: 0}
+  facilityIcon: {fileID: 21300000, guid: 45a92ff7d47bf884c9d704e93178d873, type: 3}
   purchasePrice: 100
   prefab: {fileID: 111740850179737232, guid: b24644afed895454ab0ccae86ceac0ae, type: 3}

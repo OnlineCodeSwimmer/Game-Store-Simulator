@@ -341,7 +341,7 @@ MonoBehaviour:
   customerPoint: {fileID: 922499591316941286}
   minPlayDuration: 20
   maxPlayDuration: 50
-  pricePerSecond: 0.5
+  pricePerSecond: 1.5
   isOccupied: 0
   screenImage: {fileID: 3338575194139728230}
   gameImages:

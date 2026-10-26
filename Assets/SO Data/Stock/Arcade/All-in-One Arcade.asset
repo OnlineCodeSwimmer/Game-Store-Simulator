@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67978202b1170be4da6ebfd9320ac8c2, type: 3}
   m_Name: All-in-One Arcade
   m_EditorClassIdentifier: Assembly-CSharp::FacilityData
-  facilityId: 00009
+  facilityId: 04001
   facilityName: All-in-One Arcade
-  facilityIcon: {fileID: 21300000, guid: 8d71f6443eec4b8ba479126e5af0cab0, type: 3}
+  facilityIcon: {fileID: 21300000, guid: 673221a7028c3974c92c2f487c0e9115, type: 3}
   purchasePrice: 200
   prefab: {fileID: 9055022414866427616, guid: 0f3840859c28abe4e99c8288e3fbcc42, type: 3}

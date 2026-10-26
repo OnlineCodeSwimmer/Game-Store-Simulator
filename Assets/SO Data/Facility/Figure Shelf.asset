@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67978202b1170be4da6ebfd9320ac8c2, type: 3}
+  m_Name: Figure Shelf
+  m_EditorClassIdentifier: Assembly-CSharp::FacilityData
+  facilityId: 10002
+  facilityName: Figure Shelf
+  facilityIcon: {fileID: 21300000, guid: 05c4a958fab247ca93412a252cee3b6d, type: 3}
+  purchasePrice: 50
+  prefab: {fileID: 2327961584355216075, guid: de2d258056837d044b3e40faaf4b1f81, type: 3}

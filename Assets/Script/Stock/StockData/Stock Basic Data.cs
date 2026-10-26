@@ -7,11 +7,8 @@ public class StockData : ScriptableObject
     {
         GameCartridge,
         GameConsole,
-        GamingGiftCard,
-        GamingMerchandise,
-        GamingEquipment
-
-
+        GamingCard,
+        GamingFigure,
     }
 
     public string stockId;

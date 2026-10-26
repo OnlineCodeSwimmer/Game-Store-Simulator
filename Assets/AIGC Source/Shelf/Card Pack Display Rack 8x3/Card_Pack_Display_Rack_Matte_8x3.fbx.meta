@@ -1,0 +1,63 @@
+fileFormatVersion: 2
+guid: fd7a4d84fdeb79e3e22c7b49abb82adc
+ModelImporter:
+  serializedVersion: 24200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rack_Matte_Slate_Panels
+    second: {fileID: 2100000, guid: 6fb1d43a8525d7572dae80ed1ea2fc7c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rack_Matte_Slate_Edges
+    second: {fileID: 2100000, guid: f307495d8d61dd6e7bbdf3ac6667c9a9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rack_Smoked_Front_Lips
+    second: {fileID: 2100000, guid: 446c050c953fe7f793a9f07898d46ea4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wide_Cabinet_Body
+    second: {fileID: 2100000, guid: 28fe5da7cd8822b7e5f6b9e3095c4ab0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wide_Cabinet_Trim
+    second: {fileID: 2100000, guid: 5b30170319bb5637d2fdb18b8a0783fe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wide_Rubber_And_Pulls
+    second: {fileID: 2100000, guid: 66ff4efc6d557bdcbcf1113f97773f25, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    importAnimation: 0
+  meshes:
+    globalScale: 2
+    meshCompression: 0
+    addColliders: 0
+    useFileUnits: 1
+    useFileScale: 1
+    preserveHierarchy: 1
+    isReadable: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    keepQuads: 0
+    indexFormat: 0
+    normalImportMode: 0
+    tangentImportMode: 3
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+  importAnimation: 0
+  userData: Matte card-pack rack 8 columns x 3 tiers; unchanged base height 0.819m; import scale 2
+  assetBundleName: 
+  assetBundleVariant:
