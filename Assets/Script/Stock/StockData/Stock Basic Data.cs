@@ -6,7 +6,7 @@ public class StockData : ScriptableObject
     public enum StockType
     {
         GameCartridge,
-        GameConsole,
+        GamingDevice = 1,
         GamingCard,
         GamingFigure,
     }

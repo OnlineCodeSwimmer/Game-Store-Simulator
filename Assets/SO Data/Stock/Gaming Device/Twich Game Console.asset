@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb492d0f00624c4288339ca37b98198, type: 3}
+  m_Name: Twich Game Console
+  m_EditorClassIdentifier: Assembly-CSharp::StockData
+  stockId: 01002
+  stockName: Twich Game Console
+  stockType: 1
+  prefab: {fileID: 6424304176021478009, guid: d88d8b8612bfce84cab713985b8657cb, type: 3}
+  purchasePrice: 200
+  defaultSellPrice: 450
+  productIcon: {fileID: 21300000, guid: a0ea2e7d897aafe4dbae6d4fe0087ae8, type: 3}

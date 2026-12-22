@@ -24,8 +24,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 703295812441721093}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 1.381}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -0.4300685, y: 1.8813766, z: -0.3989147}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -92,11 +92,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 02000000
-  maxStockAmount: 6
+  allowStockTtype: 03000000
+  maxStockAmount: 1
   placePointYOffset: -0.1
   placePointZOffset: 0
-  placePointRotation: {x: -81.845, y: 179.462, z: 180}
+  placePointRotation: {x: -90, y: 0, z: -90}
   useCustomPointRotation: 1
   currentStockBasicData: {fileID: 0}
   currentStockAmount: 0
@@ -115,7 +115,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -166,11 +166,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 02000000
-  maxStockAmount: 6
+  allowStockTtype: 03000000
+  maxStockAmount: 1
   placePointYOffset: -0.1
   placePointZOffset: 0
-  placePointRotation: {x: -81.845, y: 179.462, z: 180}
+  placePointRotation: {x: -90, y: 0, z: -90}
   useCustomPointRotation: 1
   currentStockBasicData: {fileID: 0}
   currentStockAmount: 0
@@ -189,7 +189,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -240,11 +240,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 02000000
-  maxStockAmount: 6
+  allowStockTtype: 03000000
+  maxStockAmount: 1
   placePointYOffset: -0.1
   placePointZOffset: 0
-  placePointRotation: {x: -81.845, y: 179.462, z: 180}
+  placePointRotation: {x: -90, y: 0, z: -90}
   useCustomPointRotation: 1
   currentStockBasicData: {fileID: 0}
   currentStockAmount: 0
@@ -263,7 +263,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -314,11 +314,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 02000000
-  maxStockAmount: 6
+  allowStockTtype: 03000000
+  maxStockAmount: 1
   placePointYOffset: -0.1
   placePointZOffset: 0
-  placePointRotation: {x: -81.845, y: 179.462, z: 180}
+  placePointRotation: {x: -90, y: 0, z: -90}
   useCustomPointRotation: 1
   currentStockBasicData: {fileID: 0}
   currentStockAmount: 0
@@ -337,7 +337,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -388,11 +388,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 02000000
-  maxStockAmount: 6
+  allowStockTtype: 03000000
+  maxStockAmount: 1
   placePointYOffset: -0.1
   placePointZOffset: 0
-  placePointRotation: {x: -81.845, y: 179.462, z: 180}
+  placePointRotation: {x: -90, y: 0, z: -90}
   useCustomPointRotation: 1
   currentStockBasicData: {fileID: 0}
   currentStockAmount: 0
@@ -411,7 +411,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -462,11 +462,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 02000000
-  maxStockAmount: 6
+  allowStockTtype: 03000000
+  maxStockAmount: 1
   placePointYOffset: -0.1
   placePointZOffset: 0
-  placePointRotation: {x: -81.845, y: 179.462, z: 180}
+  placePointRotation: {x: -90, y: 0, z: -90}
   useCustomPointRotation: 1
   currentStockBasicData: {fileID: 0}
   currentStockAmount: 0
@@ -485,7 +485,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -502,6 +502,9 @@ GameObject:
   - component: {fileID: 9033375134547210758}
   - component: {fileID: 2681827372515486838}
   - component: {fileID: 6126198676087828952}
+  - component: {fileID: 929386714316698412}
+  - component: {fileID: 1070045289288079228}
+  - component: {fileID: 710063450217865003}
   m_Layer: 8
   m_Name: Cube.016
   m_TagString: Untagged
@@ -517,13 +520,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2327961584355216075}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7069834, y: 0, z: 0, w: 0.7072302}
-  m_LocalPosition: {x: -32.1044, y: 5.29, z: 43.06}
+  m_LocalRotation: {x: 0, y: 0.703779, z: 0, w: -0.710419}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6978913936924608717}
   - {fileID: 7496468471636438636}
+  - {fileID: 2104041866195126132}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -89.98, y: 0, z: 0}
 --- !u!33 &2681827372515486838
@@ -533,7 +537,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2327961584355216075}
-  m_Mesh: {fileID: 4300000, guid: bd8b8223c99628b4d998b26073f50b40, type: 2}
+  m_Mesh: {fileID: 4300000, guid: b53ca0a69eb754c4bb834f5074771672, type: 2}
 --- !u!23 &6126198676087828952
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -583,6 +587,61 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &929386714316698412
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2327961584355216075}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: b53ca0a69eb754c4bb834f5074771672, type: 2}
+--- !u!114 &1070045289288079228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2327961584355216075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22df07e43019fed47a87b6f99ff48209, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shelf
+  offsetY: 0
+  offsetX: 0
+  ghostMaterial: {fileID: 2100000, guid: 605a82763fafa3e438a5861ae2726fe1, type: 2}
+  placementObstacle: {fileID: 710063450217865003}
+  customerArea: {fileID: 2949838663227639176}
+--- !u!208 &710063450217865003
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2327961584355216075}
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 1.460014, y: 1.624958, z: 0.447335}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 1.574958, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!1 &2395047162921135358
 GameObject:
   m_ObjectHideFlags: 0
@@ -628,11 +687,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 02000000
-  maxStockAmount: 6
+  allowStockTtype: 03000000
+  maxStockAmount: 1
   placePointYOffset: -0.1
   placePointZOffset: 0
-  placePointRotation: {x: -81.845, y: 179.462, z: 180}
+  placePointRotation: {x: -90, y: 0, z: -90}
   useCustomPointRotation: 1
   currentStockBasicData: {fileID: 0}
   currentStockAmount: 0
@@ -651,7 +710,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -702,11 +761,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 02000000
-  maxStockAmount: 6
+  allowStockTtype: 03000000
+  maxStockAmount: 1
   placePointYOffset: -0.1
   placePointZOffset: 0
-  placePointRotation: {x: -81.845, y: 179.462, z: 180}
+  placePointRotation: {x: -90, y: 0, z: -90}
   useCustomPointRotation: 1
   currentStockBasicData: {fileID: 0}
   currentStockAmount: 0
@@ -725,7 +784,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -776,11 +835,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 02000000
-  maxStockAmount: 6
+  allowStockTtype: 03000000
+  maxStockAmount: 1
   placePointYOffset: -0.1
   placePointZOffset: 0
-  placePointRotation: {x: -81.845, y: 179.462, z: 180}
+  placePointRotation: {x: -90, y: 0, z: -90}
   useCustomPointRotation: 1
   currentStockBasicData: {fileID: 0}
   currentStockAmount: 0
@@ -799,7 +858,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -850,11 +909,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 02000000
-  maxStockAmount: 6
+  allowStockTtype: 03000000
+  maxStockAmount: 1
   placePointYOffset: -0.1
   placePointZOffset: 0
-  placePointRotation: {x: -81.845, y: 179.462, z: 180}
+  placePointRotation: {x: -90, y: 0, z: -90}
   useCustomPointRotation: 1
   currentStockBasicData: {fileID: 0}
   currentStockAmount: 0
@@ -873,7 +932,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -924,11 +983,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 02000000
-  maxStockAmount: 6
+  allowStockTtype: 03000000
+  maxStockAmount: 1
   placePointYOffset: -0.1
   placePointZOffset: 0
-  placePointRotation: {x: -81.845, y: 179.462, z: 180}
+  placePointRotation: {x: -90, y: 0, z: -90}
   useCustomPointRotation: 1
   currentStockBasicData: {fileID: 0}
   currentStockAmount: 0
@@ -947,7 +1006,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -998,11 +1057,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 02000000
-  maxStockAmount: 6
+  allowStockTtype: 03000000
+  maxStockAmount: 1
   placePointYOffset: -0.1
   placePointZOffset: 0
-  placePointRotation: {x: -81.845, y: 179.462, z: 180}
+  placePointRotation: {x: -90, y: 0, z: -90}
   useCustomPointRotation: 1
   currentStockBasicData: {fileID: 0}
   currentStockAmount: 0
@@ -1021,7 +1080,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -1072,11 +1131,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 02000000
-  maxStockAmount: 6
+  allowStockTtype: 03000000
+  maxStockAmount: 1
   placePointYOffset: -0.1
   placePointZOffset: 0
-  placePointRotation: {x: -81.845, y: 179.462, z: 180}
+  placePointRotation: {x: -90, y: 0, z: -90}
   useCustomPointRotation: 1
   currentStockBasicData: {fileID: 0}
   currentStockAmount: 0
@@ -1095,7 +1154,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -1146,11 +1205,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 02000000
-  maxStockAmount: 6
+  allowStockTtype: 03000000
+  maxStockAmount: 1
   placePointYOffset: -0.1
   placePointZOffset: 0
-  placePointRotation: {x: -81.845, y: 179.462, z: 180}
+  placePointRotation: {x: -90, y: 0, z: -90}
   useCustomPointRotation: 1
   currentStockBasicData: {fileID: 0}
   currentStockAmount: 0
@@ -1169,7 +1228,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -1220,11 +1279,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 02000000
-  maxStockAmount: 6
+  allowStockTtype: 03000000
+  maxStockAmount: 1
   placePointYOffset: -0.1
   placePointZOffset: 0
-  placePointRotation: {x: -81.845, y: 179.462, z: 180}
+  placePointRotation: {x: -90, y: 0, z: -90}
   useCustomPointRotation: 1
   currentStockBasicData: {fileID: 0}
   currentStockAmount: 0
@@ -1243,12 +1302,65 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.57325363, y: 0.72552085, z: 0.4233799}
   m_Center: {x: 1.4479866, y: -0.43633664, z: 2.4875455}
+--- !u!1 &8923054333154997961
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2104041866195126132}
+  - component: {fileID: 2949838663227639176}
+  m_Layer: 8
+  m_Name: CustomerStandArea
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2104041866195126132
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8923054333154997961}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -0.010068506, y: 0.50037646, z: 2.202085}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9033375134547210758}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &2949838663227639176
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8923054333154997961}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.1188834, y: 1.1350573, z: 3.1015334}
+  m_Center: {x: -0.015869856, y: 0.6162454, z: 1.0820005}
 --- !u!1 &8979139095509293910
 GameObject:
   m_ObjectHideFlags: 0
@@ -1275,7 +1387,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8979139095509293910}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1289,7 +1401,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8979139095509293910}
-  m_Mesh: {fileID: 4300000, guid: 541ce5cbbeb2edc468fc6b6489542654, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 5fb64ce09f607e447b329da8be12a486, type: 2}
 --- !u!23 &8360875249411787152
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1384,11 +1496,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a8a3a6a663dbb04fb6a7689383c3418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSpace
-  allowStockTtype: 02000000
-  maxStockAmount: 6
+  allowStockTtype: 03000000
+  maxStockAmount: 1
   placePointYOffset: -0.1
   placePointZOffset: 0
-  placePointRotation: {x: -81.845, y: 179.462, z: 180}
+  placePointRotation: {x: -90, y: 0, z: -90}
   useCustomPointRotation: 1
   currentStockBasicData: {fileID: 0}
   currentStockAmount: 0
@@ -1407,7 +1519,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3

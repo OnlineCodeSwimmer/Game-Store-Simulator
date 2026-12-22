@@ -16,7 +16,8 @@ public class Facility : MonoBehaviour
     private MeshRenderer[] meshRenderers;
     private Material[][] originalMaterials; //Since each material may have multiple material slots, a two‑dimensional array is adopted.
 
-
+    //NavMesh 
+    public NavMeshObstacle placementObstacle;
 
     private void Start()
     {
@@ -57,6 +58,9 @@ public class Facility : MonoBehaviour
     public virtual void SetGhost(bool showGhost)
     {
         enabled = !showGhost;
+
+        placementObstacle.enabled = !showGhost; //After placement, it acts as an obstacle that customers avoid during pathfinding.
+
 
         if (showGhost)
         {

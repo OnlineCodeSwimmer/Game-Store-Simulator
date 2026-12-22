@@ -401,6 +401,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7907208274492828454}
   - component: {fileID: 1770242264572594498}
+  - component: {fileID: 710063450217865006}
   m_Layer: 8
   m_Name: Action Arcade
   m_TagString: Untagged
@@ -441,6 +442,7 @@ MonoBehaviour:
   offsetY: 1.53
   offsetX: 0
   ghostMaterial: {fileID: 2100000, guid: 605a82763fafa3e438a5861ae2726fe1, type: 2}
+  placementObstacle: {fileID: 710063450217865006}
   facilityData: {fileID: 11400000, guid: ba53bd2b81b5f8849b2954b2a2be7643, type: 2}
   customerPoint: {fileID: 5598123667603026183}
   minPlayDuration: 20
@@ -454,6 +456,22 @@ MonoBehaviour:
   - {fileID: 2800000, guid: f81f580fd4954a343b53622e3a630236, type: 3}
   - {fileID: 2800000, guid: aff9842e2a2e4954a9cebe31f2e18ba1, type: 3}
   imageSwitchInterval: 1
+--- !u!208 &710063450217865006
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4641760129581728598}
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.365443, y: 0.983275, z: 0.460194}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0.983275, z: 0.076581}
+  m_TimeToStationary: 0.5
 --- !u!1 &5022806553351488723
 GameObject:
   m_ObjectHideFlags: 0

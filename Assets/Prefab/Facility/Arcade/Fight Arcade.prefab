@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4951069997615145294}
   - component: {fileID: 4019165308837599331}
+  - component: {fileID: 710063450217865005}
   m_Layer: 8
   m_Name: Fight Arcade
   m_TagString: Untagged
@@ -50,6 +51,7 @@ MonoBehaviour:
   offsetY: 1.53
   offsetX: 0
   ghostMaterial: {fileID: 2100000, guid: 605a82763fafa3e438a5861ae2726fe1, type: 2}
+  placementObstacle: {fileID: 710063450217865005}
   facilityData: {fileID: 11400000, guid: 3c8615ef00208294287d3e244d624e9b, type: 2}
   customerPoint: {fileID: 400141862491499326}
   minPlayDuration: 20
@@ -63,6 +65,22 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 128d49bfe3b8c4747be4ce7b038ef122, type: 3}
   - {fileID: 2800000, guid: 4a2635540fa775b41a241559ae885727, type: 3}
   imageSwitchInterval: 1
+--- !u!208 &710063450217865005
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 111740850179737232}
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.365443, y: 0.983275, z: 0.460194}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0.983275, z: 0.118581}
+  m_TimeToStationary: 0.5
 --- !u!1 &1079430989524205441
 GameObject:
   m_ObjectHideFlags: 0

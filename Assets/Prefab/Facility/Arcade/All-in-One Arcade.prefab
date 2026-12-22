@@ -219,6 +219,7 @@ GameObject:
   - component: {fileID: 8088972400953718166}
   - component: {fileID: 2561281126218613243}
   - component: {fileID: 5548425571555397605}
+  - component: {fileID: 710063450217865004}
   m_Layer: 8
   m_Name: All-in-One Arcade
   m_TagString: Untagged
@@ -337,6 +338,7 @@ MonoBehaviour:
   offsetY: 0
   offsetX: 0
   ghostMaterial: {fileID: 2100000, guid: 605a82763fafa3e438a5861ae2726fe1, type: 2}
+  placementObstacle: {fileID: 710063450217865004}
   facilityData: {fileID: 11400000, guid: d6470ba806c8fb44d99bc3f752c813e0, type: 2}
   customerPoint: {fileID: 922499591316941286}
   minPlayDuration: 20
@@ -350,3 +352,19 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 6cdd29b6d1eeaeb498d22c4e5cf31dd2, type: 3}
   - {fileID: 2800000, guid: 346933b6a4f24d8458bd1554838a8956, type: 3}
   imageSwitchInterval: 1
+--- !u!208 &710063450217865004
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9055022414866427616}
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.473864, y: 1, z: 0.417476}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.153475, y: 1, z: 0}
+  m_TimeToStationary: 0.5

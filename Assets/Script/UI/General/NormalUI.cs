@@ -7,7 +7,10 @@ public class NormalUI : MonoBehaviour
     public enum HUDType
     {
         Money,
-        CheckoutPrice
+        CheckoutPrice,
+        Reputation,
+        StoreTime,
+        StoreDay
     }
 
     public HUDType type;
@@ -41,6 +44,19 @@ public class NormalUI : MonoBehaviour
                 Checkout checkout = GameManager.instance.checkOut;
 
                 text.text = string.Format("${0:F2}", checkout.totalPrice);
+                break;
+
+            case HUDType.Reputation:
+                text.text = string.Format("{0}", TaskManager.instance.reputation);
+                break;
+
+            case HUDType.StoreTime:
+                int minutes = TimeManager.instance.currentMinutes;
+                text.text = string.Format("{0:00}:{1:00}", minutes / 60, minutes % 60);
+                break;
+
+            case HUDType.StoreDay:
+                text.text = string.Format("Day {0}", TimeManager.instance.currentDay);
                 break;
         }
     }

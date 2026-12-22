@@ -217,6 +217,15 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""EndDay"",
+                    ""type"": ""Button"",
+                    ""id"": ""f53a1715-7072-4f67-bbac-951705706e72"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -681,6 +690,17 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
                     ""action"": ""Facility Rotation"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d2db8cd3-9edc-4818-9d01-bfe6e6cca773"",
+                    ""path"": ""<Keyboard>/b"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""EndDay"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -1280,6 +1300,7 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
         m_Player_LeftButtonPress = m_Player.FindAction("LeftButtonPress", throwIfNotFound: true);
         m_Player_SwitchMode = m_Player.FindAction("SwitchMode", throwIfNotFound: true);
         m_Player_FacilityRotation = m_Player.FindAction("Facility Rotation", throwIfNotFound: true);
+        m_Player_EndDay = m_Player.FindAction("EndDay", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1387,6 +1408,7 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_LeftButtonPress;
     private readonly InputAction m_Player_SwitchMode;
     private readonly InputAction m_Player_FacilityRotation;
+    private readonly InputAction m_Player_EndDay;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1455,6 +1477,10 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @FacilityRotation => m_Wrapper.m_Player_FacilityRotation;
         /// <summary>
+        /// Provides access to the underlying input action "Player/EndDay".
+        /// </summary>
+        public InputAction @EndDay => m_Wrapper.m_Player_EndDay;
+        /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
         public InputActionMap Get() { return m_Wrapper.m_Player; }
@@ -1522,6 +1548,9 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
             @FacilityRotation.started += instance.OnFacilityRotation;
             @FacilityRotation.performed += instance.OnFacilityRotation;
             @FacilityRotation.canceled += instance.OnFacilityRotation;
+            @EndDay.started += instance.OnEndDay;
+            @EndDay.performed += instance.OnEndDay;
+            @EndDay.canceled += instance.OnEndDay;
         }
 
         /// <summary>
@@ -1575,6 +1604,9 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
             @FacilityRotation.started -= instance.OnFacilityRotation;
             @FacilityRotation.performed -= instance.OnFacilityRotation;
             @FacilityRotation.canceled -= instance.OnFacilityRotation;
+            @EndDay.started -= instance.OnEndDay;
+            @EndDay.performed -= instance.OnEndDay;
+            @EndDay.canceled -= instance.OnEndDay;
         }
 
         /// <summary>
@@ -1973,6 +2005,13 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnFacilityRotation(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "EndDay" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnEndDay(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

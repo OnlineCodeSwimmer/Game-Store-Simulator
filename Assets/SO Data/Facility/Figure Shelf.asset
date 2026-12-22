@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FacilityData
   facilityId: 10002
   facilityName: Figure Shelf
-  facilityIcon: {fileID: 21300000, guid: 05c4a958fab247ca93412a252cee3b6d, type: 3}
+  facilityIcon: {fileID: 21300000, guid: a22a4afe85420d945984decbcc06186f, type: 3}
   purchasePrice: 50
   prefab: {fileID: 2327961584355216075, guid: de2d258056837d044b3e40faaf4b1f81, type: 3}

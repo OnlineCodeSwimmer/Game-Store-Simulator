@@ -2828,7 +2828,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d6470ba806c8fb44d99bc3f752c813e0, type: 2}
   - {fileID: 11400000, guid: 3c8615ef00208294287d3e244d624e9b, type: 2}
   - {fileID: 11400000, guid: ba53bd2b81b5f8849b2954b2a2be7643, type: 2}
-  wanderDuration: 30
+  wanderDuration: 10
   wanderRadius: 20
   wanderPauseTime: 1
   queueWaitDuration: 30

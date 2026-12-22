@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb492d0f00624c4288339ca37b98198, type: 3}
+  m_Name: Detective Jie
+  m_EditorClassIdentifier: Assembly-CSharp::StockData
+  stockId: 03004
+  stockName: Detective Jie
+  stockType: 3
+  prefab: {fileID: 8255936099238820119, guid: 386d90d042f389343bc1bd81dc140f9c, type: 3}
+  purchasePrice: 300
+  defaultSellPrice: 600
+  productIcon: {fileID: 21300000, guid: a61563a6b2a865642b1cbdfceb908936, type: 3}

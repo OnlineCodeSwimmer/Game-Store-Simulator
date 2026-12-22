@@ -7,6 +7,7 @@ using UnityEngine.InputSystem.LowLevel;
 
 public class Customer : MonoBehaviour
 {
+    public static event System.Action<int> SaleCompleted;
 
     //Class Data
     [System.Serializable]
@@ -588,6 +589,8 @@ public class Customer : MonoBehaviour
         Checkout checkOut = GameManager.instance.checkOut;
 
         GameManager.instance.playerController.money += checkOut.totalPrice;
+
+        SaleCompleted?.Invoke(checkOut.totalItemAmount);
 
         checkOut.ClearCheckoutItems();
         checkOut.LeaveQueue(this);

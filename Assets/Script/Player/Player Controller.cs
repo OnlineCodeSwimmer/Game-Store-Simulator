@@ -97,6 +97,9 @@ public class PlayerController : MonoBehaviour
     //Test
     private bool openCursor;
 
+    //Event
+    public static event System.Action<Facility, FacilityData> FacilityPlaced;
+
     private void Awake()
     {
         //Get Component
@@ -198,10 +201,11 @@ public class PlayerController : MonoBehaviour
     private void Jump(InputAction.CallbackContext context)
     {
         //Avoid Jumping is not restricted
+        if (rb.linearVelocity.y > 0.1f) return;
         Bounds bounds = GetComponent<CapsuleCollider>().bounds;
-        Vector3 rayStart = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+        Vector3 rayStart = new Vector3(bounds.center.x, bounds.min.y + 0.05f, bounds.center.z);
 
-        if (!Physics.Raycast(rayStart, Vector3.down, 0.1f, planeLayer, QueryTriggerInteraction.Ignore)) return;
+        if (!Physics.Raycast(rayStart, Vector3.down, 0.15f, planeLayer, QueryTriggerInteraction.Ignore)) return;
 
         rb.AddForce(transform.up * jumpforce, ForceMode.Impulse);
     }
@@ -249,6 +253,13 @@ public class PlayerController : MonoBehaviour
             if (movingFacility != null)
             {
                 movingFacility.SetGhost(false);
+
+                //Determine whether it is box placement
+                if (heldFacilityBox != null)
+                {
+                    FacilityPlaced?.Invoke(movingFacility, heldFacilityBox.facilityData);
+                }
+
                 movingFacility = null;
                 OpenViewPoint(true);
 
@@ -331,7 +342,7 @@ public class PlayerController : MonoBehaviour
                 heldFacilityBox = facilityBox;
                 GameObject facilityObject = PoolManager.instance.Get(heldFacilityBox.facilityData.prefab);
                 facilityObject.transform.SetParent(null);
-                facilityObject.transform.rotation = Quaternion.identity;
+                facilityObject.transform.rotation = heldFacilityBox.facilityData.prefab.transform.rotation;
 
                 movingFacility = facilityObject.GetComponent<Facility>();
                 movingFacility.SetGhost(true);
@@ -525,16 +536,18 @@ public class PlayerController : MonoBehaviour
 
         if (mode == PlayerMode.Building)
         {
+
+            if (heldFacilityBox != null)
+            {
+                PutDown(context);
+                return;
+            }
+
             mode = PlayerMode.Normal;
             if (movingFacility != null)
             {
                 movingFacility.SetGhost(false);
                 movingFacility = null;
-            }
-
-            if (heldFacilityBox != null)
-            {
-                PutDown(context);
             }
 
             //Test
@@ -580,6 +593,14 @@ public class PlayerController : MonoBehaviour
         return handledByCheckout;
     }
 
+    //Time Related
+    private void EndDay(InputAction.CallbackContext context)
+    {
+        TimeManager.instance.StartNextDay();
+    }
+
+
+
 
     //Input System Area
     private void InputCheck()
@@ -600,7 +621,7 @@ public class PlayerController : MonoBehaviour
         InputManager.instance.inputSystem.Player.Throw.started += Throw;
         InputManager.instance.inputSystem.Player.SwitchMode.started += SetFacilityMoveMode;
         InputManager.instance.inputSystem.UI.Cancel.started += ExitComputer;
-
+        InputManager.instance.inputSystem.Player.EndDay.started += EndDay;
     }
 
     private void InputUnsubscribe()
@@ -611,7 +632,7 @@ public class PlayerController : MonoBehaviour
         InputManager.instance.inputSystem.Player.Throw.started -= Throw;
         InputManager.instance.inputSystem.Player.SwitchMode.started -= SetFacilityMoveMode;
         InputManager.instance.inputSystem.UI.Cancel.started -= ExitComputer;
-
+        InputManager.instance.inputSystem.Player.EndDay.started -= EndDay;
 
     }
 

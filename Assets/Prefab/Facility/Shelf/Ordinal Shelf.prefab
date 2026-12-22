@@ -1169,6 +1169,7 @@ GameObject:
   - component: {fileID: 2191884395998989898}
   - component: {fileID: 7776168176634016616}
   - component: {fileID: 7924823143044053180}
+  - component: {fileID: 710063450217865001}
   m_Layer: 8
   m_Name: Ordinal Shelf
   m_TagString: Untagged
@@ -1232,7 +1233,24 @@ MonoBehaviour:
   offsetY: 1.35
   offsetX: -0.05
   ghostMaterial: {fileID: 2100000, guid: 605a82763fafa3e438a5861ae2726fe1, type: 2}
+  placementObstacle: {fileID: 710063450217865001}
   customerArea: {fileID: 963474709178496001}
+--- !u!208 &710063450217865001
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6095345085089648275}
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.88601635, y: 1.2191765, z: 0.37746144}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.10019541, y: 0.05515273, z: 0.073493004}
+  m_TimeToStationary: 0.5
 --- !u!1 &6441472423944806370
 GameObject:
   m_ObjectHideFlags: 0

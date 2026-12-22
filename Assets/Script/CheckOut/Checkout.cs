@@ -15,7 +15,7 @@ public class Checkout : MonoBehaviour
     private List<GameObject> checkoutItems = new List<GameObject>();
     private List<GameObject> unscannedItems = new List<GameObject>();
 
-    private int totalItemAmount;
+    public int totalItemAmount;
     private int scannedItemAmount;
 
     public float totalPrice;
@@ -177,6 +177,25 @@ public class Checkout : MonoBehaviour
         worldPosition += Vector3.up * pivotToBottom;
         return worldPosition;
     }
+
+
+    public int CountStockByType(StockData.StockType stockType)
+    {
+        int amount = 0;
+
+        foreach (GameObject stockObject in checkoutItems)
+        {
+            StockData data = stockObject.GetComponent<Stock>().stockBasicData;
+
+            if (data.stockType == stockType)
+            {
+                amount++;
+            }
+        }
+
+        return amount;
+    }
+
     public void ClearCheckoutItems() //When Customer finishing paying use this method
     {
         for (int i = 0; i < checkoutItems.Count; i++)
