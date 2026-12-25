@@ -38,10 +38,8 @@ public class Pedestrian : MonoBehaviour
             yield return null;
         }
 
-        agent.ResetPath();
-        agent.enabled = false;
+        ReturnToPool();
 
-        PoolManager.instance.Recycle(gameObject);
     }
 
 
@@ -52,8 +50,6 @@ public class Pedestrian : MonoBehaviour
 
         transform.SetParent(null, true);
         transform.SetPositionAndRotation(startPosition, startRotation);
-        agent.Warp(startPosition);
-
         WalkTo(destination);
     }
 
@@ -66,5 +62,13 @@ public class Pedestrian : MonoBehaviour
             animator.SetFloat("MoveSpeed", speed);
         }
 
+    public void ReturnToPool()
+    {
+        agent.ResetPath();
+        agent.enabled = false;
+        PoolManager.instance.Recycle(gameObject);
     }
+
+
+}
 

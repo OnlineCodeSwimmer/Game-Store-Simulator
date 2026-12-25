@@ -94,6 +94,11 @@ public class PlayerController : MonoBehaviour
     private bool computerCameraIsMoving;
     private LayerMask computerLayer;
 
+    //Respawn Related
+    private Vector3 spawnPosition;
+    private float spawnYaw;
+    private float spawnPitch;
+
     //Test
     private bool openCursor;
 
@@ -122,6 +127,10 @@ public class PlayerController : MonoBehaviour
         //Used in HoldPoint Fixing 
         originalHoldPosition = holdPoint.localPosition;
 
+        //Used in Respawn
+        spawnPosition = rb.position;
+        spawnYaw = playerRotation;
+        spawnPitch = Mathf.DeltaAngle(0f, cameraRotation);
 
         HideCursor();
     }
@@ -717,7 +726,21 @@ public class PlayerController : MonoBehaviour
         StartCoroutine(MoveCameraBack());
     }
 
+    //Respawn Related
+    public void ResetToSpawn()
+    {
+        inputDirection = Vector2.zero;
+        lookInput = Vector2.zero;
 
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        rb.position = spawnPosition;
+        rb.rotation = Quaternion.Euler(0f, spawnYaw, 0f);
+
+        playerRotation = spawnYaw;
+        cameraRotation = spawnPitch;
+        playerCamera.transform.localRotation = Quaternion.Euler(spawnPitch, 0f, 0f);
+    }
 
 
     //IE

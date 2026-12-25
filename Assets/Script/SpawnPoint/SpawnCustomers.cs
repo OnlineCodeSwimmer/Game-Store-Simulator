@@ -20,11 +20,22 @@ public class SpawnCustomers : MonoBehaviour
 
 
 
-    private IEnumerator Start()
+    private void Start()
+    {
+        RestartSpawning();
+    }
+
+    public void RestartSpawning()
+    {
+        StopAllCoroutines();
+        StartCoroutine(SpawnLoop());
+    }
+
+    private IEnumerator SpawnLoop()
     {
         yield return new WaitForSeconds(firstSpawnDelay);
 
-        while (true)
+        while (TimeManager.instance.currentMinutes < TimeManager.ClosingMinute)
         {
             SpawnCustomer();
             yield return new WaitForSeconds(spawnInterval);

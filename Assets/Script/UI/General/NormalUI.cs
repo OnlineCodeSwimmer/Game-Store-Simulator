@@ -18,11 +18,17 @@ public class NormalUI : MonoBehaviour
     //Base Component
     private TMP_Text text;
     private Image image;
+    private Color originalColor;
 
     private void Awake()
     {
         text = GetComponent<TMP_Text>();
         image = GetComponent<Image>();
+
+        if (type == HUDType.Money)
+        {
+            originalColor = text.color;
+        }
     }
 
     private void Update()
@@ -38,6 +44,7 @@ public class NormalUI : MonoBehaviour
                 PlayerController playerController= GameManager.instance.playerController;
 
                 text.text = string.Format("${0:F2}", playerController.money);
+                text.color = playerController.money < 0 ? Color.red : originalColor;
                 break;
 
             case HUDType.CheckoutPrice:

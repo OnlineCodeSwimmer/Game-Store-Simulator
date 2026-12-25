@@ -32,6 +32,7 @@ public class Checkout : MonoBehaviour
 
     private Customer currentCustomer;
     private int completedScanAmount;
+    private float returnStackHeight;
 
 
     //Queueing Area
@@ -194,6 +195,34 @@ public class Checkout : MonoBehaviour
         }
 
         return amount;
+    }
+
+    public void ResetForNewDay()
+    {
+        StopAllCoroutines();
+        returnStackHeight = 0f;
+
+        if (currentCustomer != null)
+        {
+            currentCustomer.ReturnUnpaidStocks(checkoutItems);
+        }
+
+        customers.Clear();
+        scannedItemAmount = 0;
+        ClearCheckoutItems();
+    }
+
+    public void PutAsideStock(GameObject stock)
+    {
+        stock.transform.rotation = scannedArea.transform.rotation;
+        stock.SetActive(true);
+        Bounds bounds = stock.GetComponent<Collider>().bounds;
+        Vector3 position = scannedArea.transform.TransformPoint(scannedArea.center);
+        position.y += returnStackHeight + bounds.extents.y;
+        stock.transform.position += position - bounds.center;
+        returnStackHeight += bounds.size.y + 0.01f;
+        stock.GetComponent<Collider>().isTrigger = false;
+        stock.GetComponent<Rigidbody>().isKinematic = false;
     }
 
     public void ClearCheckoutItems() //When Customer finishing paying use this method

@@ -15,10 +15,18 @@ public class SpawnPedestrians : MonoBehaviour
     [Header("Spawn Interval")]
     public float spawnInterval = 8f;
 
+    private void Start()
+    {
+        RestartSpawning();
+    }
 
+    public void RestartSpawning()
+    {
+        StopAllCoroutines();
+        StartCoroutine(SpawnLoop());
+    }
 
-
-    private IEnumerator Start()
+    private IEnumerator SpawnLoop()
     {
         while (true)
         {
@@ -27,7 +35,6 @@ public class SpawnPedestrians : MonoBehaviour
             yield return new WaitForSeconds(spawnInterval);
         }
     }
-
 
 
     private void SpawnPedestrian()

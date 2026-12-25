@@ -40,6 +40,7 @@ public class Customer : MonoBehaviour
 
     public CustomerState currentState;
     private NavMeshAgent navAgent;
+    private int defaultAreaMask;
 
 
     //Purchase intention
@@ -60,6 +61,7 @@ public class Customer : MonoBehaviour
     private ShelfSpace targetShelf;
     private CustomerShoppingItem targetShoppingItem;
     private List<GameObject> takenStocks = new List<GameObject>();
+    private Dictionary<GameObject, ShelfSpace> stockOrigins = new Dictionary<GameObject, ShelfSpace>();
 
     //Shopping Component
     [Header("Shopping Component")]
@@ -94,6 +96,7 @@ public class Customer : MonoBehaviour
     private void Awake()
     {
         navAgent = GetComponent<NavMeshAgent>();
+        defaultAreaMask = navAgent.areaMask;
         animator = GetComponent<Animator>();
         stockStoragePoint = transform.Find("StockStoragePoint");
     }
@@ -123,9 +126,9 @@ public class Customer : MonoBehaviour
 
         transform.SetParent(null, true);
 
+        transform.SetPositionAndRotation(startPosition, startRotation);
         navAgent.enabled = true;
         navAgent.Warp(startPosition);
-        transform.SetPositionAndRotation(startPosition, startRotation);
 
         GenerateShoppingList();
 
@@ -214,18 +217,76 @@ public class Customer : MonoBehaviour
                 break;
 
             case CustomerState.GoingToExit:
-                StopWalking();
-
-                foreach (GameObject stock in takenStocks)
-                {
-                    PoolManager.instance.Recycle(stock);
-                }
-
-                takenStocks.Clear();
-
-                PoolManager.instance.Recycle(gameObject);
+                ReturnToPool();
                 break;
         }
+    }
+
+    public void ResetForNewDay()
+    {
+        StopAllCoroutines();
+
+        if (targetArcadeMachine != null)
+        {
+            targetArcadeMachine.isOccupied = false;
+            targetArcadeMachine.screenImage.enabled = false;
+            targetArcadeMachine = null;
+        }
+
+        if (currentState != CustomerState.GoingToExit)
+        {
+            ReturnUnpaidStocks(takenStocks);
+        }
+
+        ReturnToPool();
+    }
+
+    public void ReturnUnpaidStocks(List<GameObject> stocks)
+    {
+        foreach (GameObject stock in stocks)
+        {
+            ShelfSpace shelf = stockOrigins[stock];
+            StockData data = stock.GetComponent<Stock>().stockBasicData;
+            Transform point = null;
+
+            if (shelf != null && shelf.isActiveAndEnabled && shelf.GetComponentInParent<Facility>().enabled)
+            {
+                point = shelf.TryPlaceStock(data);
+            }
+
+            stock.transform.SetParent(null, true);
+            stock.transform.localScale = data.prefab.transform.localScale;
+            stock.GetComponent<Rigidbody>().isKinematic = true;
+            stock.GetComponent<Collider>().isTrigger = true;
+
+            if (point == null)
+            {
+                GameManager.instance.checkOut.PutAsideStock(stock);
+                continue;
+            }
+
+            stock.transform.SetPositionAndRotation(point.position, point.rotation);
+            stock.transform.SetParent(point, true);
+            stock.SetActive(true);
+        }
+
+        stocks.Clear();
+    }
+
+    private void ReturnToPool()
+    {
+        StopWalking();
+        navAgent.enabled = false;
+        navAgent.areaMask = defaultAreaMask;
+
+        foreach (GameObject stock in takenStocks)
+        {
+            PoolManager.instance.Recycle(stock);
+        }
+
+        takenStocks.Clear();
+        stockOrigins.Clear();
+        PoolManager.instance.Recycle(gameObject);
     }
 
     private void GoToShelf(ShelfSpace shelf)
@@ -335,6 +396,7 @@ public class Customer : MonoBehaviour
     private void StoreTakenStock(GameObject stockObject)
     {
         takenStocks.Add(stockObject);
+        stockOrigins[stockObject] = targetShelf;
         stockObject.transform.SetParent(stockStoragePoint);
         stockObject.transform.localPosition = Vector3.zero;
         stockObject.transform.localRotation = Quaternion.identity;
@@ -404,7 +466,7 @@ public class Customer : MonoBehaviour
         int randomIndex = Random.Range(0, arcadeDesirePool.Length);
         FacilityData desiredArcade = arcadeDesirePool[randomIndex];
 
-        Arcade[] machines = FindObjectsByType<Arcade>(FindObjectsSortMode.None);
+        Arcade[] machines = FindObjectsByType<Arcade>();
         
         foreach (Arcade machine in machines)
         {
@@ -518,7 +580,7 @@ public class Customer : MonoBehaviour
 
     private bool HasFacility()
     {
-        Facility[] facilities = FindObjectsByType<Facility>(FindObjectsSortMode.None);
+        Facility[] facilities = FindObjectsByType<Facility>();
 
         foreach (Facility facility in facilities)
         {
