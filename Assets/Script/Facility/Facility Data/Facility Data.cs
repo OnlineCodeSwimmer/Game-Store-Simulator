@@ -7,6 +7,8 @@ public class FacilityData : ScriptableObject
     public string facilityName;
     public Sprite facilityIcon;
     public float purchasePrice;
+    public int requiredReputation;
+    public int desireUnlockDay = 1;
 
     public GameObject prefab;
 

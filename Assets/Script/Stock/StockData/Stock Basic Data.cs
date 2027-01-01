@@ -6,7 +6,7 @@ public class StockData : ScriptableObject
     public enum StockType
     {
         GameCartridge,
-        GamingDevice = 1,
+        GamingDevice,
         GamingCard,
         GamingFigure,
     }
@@ -18,4 +18,6 @@ public class StockData : ScriptableObject
     public float purchasePrice;    
     public float defaultSellPrice;
     public Sprite productIcon;
+    public int requiredReputation;
+    public int desireUnlockDay = 1;
 }

@@ -16,4 +16,6 @@ MonoBehaviour:
   facilityName: Card Cabinet
   facilityIcon: {fileID: 21300000, guid: 8eed33eac7afaf2498b038720c61b65e, type: 3}
   purchasePrice: 45
+  requiredReputation: 6
+  desireUnlockDay: 0
   prefab: {fileID: 3348528519796500552, guid: 4ad69f30028af4146a28afa0b97a7ab2, type: 3}

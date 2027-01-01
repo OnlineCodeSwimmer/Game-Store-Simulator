@@ -16,4 +16,6 @@ MonoBehaviour:
   facilityName: All-in-One Arcade
   facilityIcon: {fileID: 21300000, guid: 673221a7028c3974c92c2f487c0e9115, type: 3}
   purchasePrice: 200
+  requiredReputation: 15
+  desireUnlockDay: 6
   prefab: {fileID: 9055022414866427616, guid: 0f3840859c28abe4e99c8288e3fbcc42, type: 3}

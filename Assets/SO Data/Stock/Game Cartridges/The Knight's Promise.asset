@@ -19,3 +19,5 @@ MonoBehaviour:
   purchasePrice: 4
   defaultSellPrice: 8
   productIcon: {fileID: 21300000, guid: 987e77cac1544ab4849a952f6918fd67, type: 3}
+  requiredReputation: 0
+  desireUnlockDay: 1

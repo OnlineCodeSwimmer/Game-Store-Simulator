@@ -16,4 +16,6 @@ MonoBehaviour:
   facilityName: Console Display Cabinet
   facilityIcon: {fileID: 21300000, guid: f3eb48edd217a894983dd03aedb55522, type: 3}
   purchasePrice: 50
+  requiredReputation: 9
+  desireUnlockDay: 0
   prefab: {fileID: 4227615130830017166, guid: b21d0eb31dc4a3c4cadc2922a178576c, type: 3}

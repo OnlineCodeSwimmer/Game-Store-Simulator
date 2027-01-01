@@ -16,4 +16,6 @@ MonoBehaviour:
   facilityName: Action Arcade
   facilityIcon: {fileID: 21300000, guid: d769a60b927fcea45a385b542e963f81, type: 3}
   purchasePrice: 150
+  requiredReputation: 15
+  desireUnlockDay: 6
   prefab: {fileID: 4641760129581728598, guid: 30f3ed644e4862d4c8d03a78c3559d37, type: 3}

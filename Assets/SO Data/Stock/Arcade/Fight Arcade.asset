@@ -16,4 +16,6 @@ MonoBehaviour:
   facilityName: Fight Arcade
   facilityIcon: {fileID: 21300000, guid: 45a92ff7d47bf884c9d704e93178d873, type: 3}
   purchasePrice: 100
+  requiredReputation: 15
+  desireUnlockDay: 6
   prefab: {fileID: 111740850179737232, guid: b24644afed895454ab0ccae86ceac0ae, type: 3}

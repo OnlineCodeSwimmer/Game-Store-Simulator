@@ -28,6 +28,9 @@ public class TaskManager : MonoBehaviour
     //Stock Type Varible
     private List<StockData.StockType> soldStockTypes = new List<StockData.StockType>();
 
+    //Event Related
+    public static event System.Action ReputationChanged;
+
     private void Awake()
     {
         instance = this;
@@ -101,6 +104,7 @@ public class TaskManager : MonoBehaviour
                 reputation += data.reputationReward;
                 completedCount++;
                 RefreshSummary();
+                ReputationChanged?.Invoke();
             }
 
             tasks[i].Refresh(data, progress[i]);

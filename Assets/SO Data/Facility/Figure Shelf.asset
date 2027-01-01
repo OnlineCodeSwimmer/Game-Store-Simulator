@@ -16,4 +16,6 @@ MonoBehaviour:
   facilityName: Figure Shelf
   facilityIcon: {fileID: 21300000, guid: a22a4afe85420d945984decbcc06186f, type: 3}
   purchasePrice: 50
+  requiredReputation: 12
+  desireUnlockDay: 0
   prefab: {fileID: 2327961584355216075, guid: de2d258056837d044b3e40faaf4b1f81, type: 3}

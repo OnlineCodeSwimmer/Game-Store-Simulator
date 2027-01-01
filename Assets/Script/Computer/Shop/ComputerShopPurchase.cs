@@ -22,8 +22,28 @@ public class ComputerShopPurchase : MonoBehaviour
 
     private void OnEnable()
     {
+        SubscribeEvents();
+        RefreshShop();
+    }
+
+    private void OnDisable()
+    {
+        UnsubscribeEvents();
+    }
+
+    //Refresh Related
+    private void RefreshShop()
+    {
+        purchaseItems = GetComponentsInChildren<ComputerShopPurchaseItem>(true);
+
+        for (int i = 0; i < purchaseItems.Length; i++)
+        {
+            purchaseItems[i].RefreshReputationUI();
+        }
+
         RefreshTotalPrice();
     }
+
 
 
     public void RefreshTotalPrice()
@@ -52,6 +72,8 @@ public class ComputerShopPurchase : MonoBehaviour
     //Confirm Button Event
     public void ConfirmPurchase()
     {
+        RefreshShop();
+
         if (totalPrice <= 0f) return;
         
         PlayerController player = GameManager.instance.playerController;
@@ -68,6 +90,19 @@ public class ComputerShopPurchase : MonoBehaviour
         }
 
         RefreshTotalPrice();
+    }
+
+
+
+    //SubscribeEvents & UnsubscribeEvents
+    private void SubscribeEvents()
+    {
+        TaskManager.ReputationChanged += RefreshShop;
+    }
+
+    private void UnsubscribeEvents()
+    {
+        TaskManager.ReputationChanged -= RefreshShop;
     }
 }
 

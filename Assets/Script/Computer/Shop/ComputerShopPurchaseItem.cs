@@ -27,10 +27,20 @@ public class ComputerShopPurchaseItem: MonoBehaviour
 
     //UI
     [Header("UI")]
-    public TMP_Text amountText;
 
-    //Purchase Varible
+
+
+    //Purchase Variable
+    [Header("Purchase Variable")]
+    public GameObject quantityControl;
+    public TMP_Text amountText;
     private int selectedBoxAmount;
+
+    //Reputation Variable
+    [Header("Reputation Variable")]
+    public GameObject lockedBackground;
+    public GameObject reputationRequirement;
+    public TMP_Text reputationText;
 
     //Component
     private ComputerShopPurchase purchaseUI;
@@ -43,6 +53,11 @@ public class ComputerShopPurchaseItem: MonoBehaviour
     //Add and Minus Button Event
     public void IncreaseAmount()
     {
+        if (!IsUnlocked())
+        {
+            return;
+        }
+
         selectedBoxAmount++;
 
         RefreshAmountText();
@@ -132,6 +147,41 @@ public class ComputerShopPurchaseItem: MonoBehaviour
 
         RefreshAmountText();
     }
+
+    //Reputation Related
+    private int RequiredReputation()
+    {
+        if (itemType == PurchaseItemType.Stock)
+        {
+            return stockData.requiredReputation;
+        }
+
+        return facilityData.requiredReputation;
+    }
+
+    private bool IsUnlocked()
+    {
+        return TaskManager.instance.reputation >= RequiredReputation();
+    }
+
+    public void RefreshReputationUI()
+    {
+        bool unlocked = IsUnlocked();
+
+        lockedBackground.SetActive(!unlocked);
+        quantityControl.SetActive(unlocked);
+        reputationRequirement.SetActive(!unlocked);
+
+        reputationText.text = string.Format("{0} Reputation", RequiredReputation());
+
+        if (!unlocked)
+        {
+            selectedBoxAmount = 0;
+            RefreshAmountText();
+        }
+    }
+
+
 }
 
 
