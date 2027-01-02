@@ -16,6 +16,7 @@ MonoBehaviour:
   stockName: Mayor Simulation
   stockType: 0
   prefab: {fileID: 5718570132579388265, guid: af262d7cf6d7b604091ee29c76ee324f, type: 3}
+  boxPrefab: {fileID: 242122769736082281, guid: a796d99f26f8b334283ea488847bbbe0, type: 3}
   purchasePrice: 8
   defaultSellPrice: 14
   productIcon: {fileID: 21300000, guid: 6383be3177ef4cd9b9e7199c7edf87bb, type: 3}

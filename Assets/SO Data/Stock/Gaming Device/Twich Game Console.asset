@@ -16,6 +16,7 @@ MonoBehaviour:
   stockName: Twich Game Console
   stockType: 1
   prefab: {fileID: 6424304176021478009, guid: d88d8b8612bfce84cab713985b8657cb, type: 3}
+  boxPrefab: {fileID: 2186131957285675005, guid: b3cb2b713e322c04ea47e2a5f02ae66e, type: 3}
   purchasePrice: 200
   defaultSellPrice: 450
   productIcon: {fileID: 21300000, guid: a0ea2e7d897aafe4dbae6d4fe0087ae8, type: 3}

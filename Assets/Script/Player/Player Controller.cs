@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using TMPro;
 
 
 public class PlayerController : MonoBehaviour
@@ -74,11 +75,17 @@ public class PlayerController : MonoBehaviour
     public float facilityRotateSpeed = 90f;
 
     private Facility movingFacility;
+    private Vector3 originalFacilityPosition;
+    private Quaternion originalFacilityRotation;
     private float facilityRotateInput;
     private FacilityCardboardBox heldFacilityBox;
+    private bool wasInBuildMode;
 
     private LayerMask facilityLayer;
     private LayerMask planeLayer;
+
+    [Header("Facility Recycling")]
+    public GameObject facilityBoxPrefab;
 
     //Character
     [Header("Character")]
@@ -99,11 +106,18 @@ public class PlayerController : MonoBehaviour
     private float spawnYaw;
     private float spawnPitch;
 
+    //Build Mode Hint Variable
+    [Header("Build Mode Hint")]
+    public GameObject viewCenterPoint;
+    public TMP_Text buildModeHint;
+    public float hintDuration = 2f;
+    private Coroutine hintCoroutine;
+
     //Test
     private bool openCursor;
 
     //Event
-    public static event System.Action<Facility, FacilityData> FacilityPlaced;
+    public static event System.Action FacilityCountChanged;
 
     private void Awake()
     {
@@ -132,6 +146,7 @@ public class PlayerController : MonoBehaviour
         spawnYaw = playerRotation;
         spawnPitch = Mathf.DeltaAngle(0f, cameraRotation);
 
+        buildModeHint.gameObject.SetActive(false);
         HideCursor();
     }
 
@@ -261,12 +276,24 @@ public class PlayerController : MonoBehaviour
         {
             if (movingFacility != null)
             {
+                if (movingFacility.canPlace)
+                {
+                    movingFacility.CheckPlacement(heldFacilityBox);
+                }
+
+                if (!movingFacility.canPlace)
+                {
+                    movingFacility.RefreshGhostMaterial();
+                    ShowBuildModeHint("Can't Place Here");
+                    return;
+                }
+
                 movingFacility.SetGhost(false);
 
                 //Determine whether it is box placement
                 if (heldFacilityBox != null)
                 {
-                    FacilityPlaced?.Invoke(movingFacility, heldFacilityBox.facilityData);
+                    FacilityCountChanged?.Invoke();
                 }
 
                 movingFacility = null;
@@ -286,12 +313,12 @@ public class PlayerController : MonoBehaviour
 
 
 
-                    mode = PlayerMode.Normal;
+                    RestorePlayerMode();
                 }
                 return;
             }
 
-            TryStartMoveFacility();
+            TryInteractWithFacility();
             return;
         }
 
@@ -315,62 +342,96 @@ public class PlayerController : MonoBehaviour
     //Action(item)
     private void PickUp()
     {
-        if (itemIsMove) return;
-
+        if (itemIsMove)
+        {
+            return;
+        }
 
         if (Physics.Raycast(interactiveRayPoint, out RaycastHit itemHit, interativeRange, itemLayer))
         {
+            PickUp(itemHit);
+        }
+    }
 
-            pickItem = itemHit.collider.gameObject;
-            pickedItemWorldScale = pickItem.transform.lossyScale;
+    private void PickUp(RaycastHit itemHit)
+    {
+        pickItem = itemHit.collider.gameObject;
+        pickedItemWorldScale = pickItem.transform.lossyScale;
 
+        ShelfSpace shelfSpace = pickItem.GetComponentInParent<ShelfSpace>(); //Check if the item is on the shelf
 
-            ShelfSpace shelfSpace = pickItem.GetComponentInParent<ShelfSpace>(); //Check if the item is on the shelf
+        if (shelfSpace != null)
+        {
+            shelfSpace.RemoveStock();
+        }
 
-            if (shelfSpace != null)
+        Rigidbody pickItemRb = pickItem.GetComponent<Rigidbody>();
+
+        if (!pickItemRb.isKinematic)
+        {
+            pickItemRb.linearVelocity = Vector3.zero;
+        }
+
+        SetItemPhysics(pickItem, true);
+        StartCoroutine(ItemMoveTarget(pickItem, holdPoint, false));
+        itemHit.collider.isTrigger = false;
+
+        //CardBoard Box Part
+        if (pickItem.TryGetComponent(out FacilityCardboardBox facilityBox))
+        {
+            wasInBuildMode = mode == PlayerMode.Building;
+            heldFacilityBox = facilityBox;
+            GameObject facilityObject = PoolManager.instance.Get(heldFacilityBox.facilityData.prefab);
+            facilityObject.transform.SetParent(null);
+            facilityObject.transform.rotation = heldFacilityBox.facilityData.prefab.transform.rotation;
+
+            movingFacility = facilityObject.GetComponent<Facility>();
+            movingFacility.SetGhost(true);
+
+            if (!wasInBuildMode)
             {
-                shelfSpace.RemoveStock();
-            }
-
-            Rigidbody pickItemRb = pickItem.GetComponent<Rigidbody>();
-
-            if (!pickItemRb.isKinematic)
-            {
-                pickItem.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
-            }
-
-            SetItemPhysics(pickItem, true);
-            StartCoroutine(ItemMoveTarget(pickItem, holdPoint, false));
-            itemHit.collider.isTrigger = false;
-
-
-
-            //CardBoard Box Part
-            if (pickItem.TryGetComponent(out FacilityCardboardBox facilityBox))
-            {
-                heldFacilityBox = facilityBox;
-                GameObject facilityObject = PoolManager.instance.Get(heldFacilityBox.facilityData.prefab);
-                facilityObject.transform.SetParent(null);
-                facilityObject.transform.rotation = heldFacilityBox.facilityData.prefab.transform.rotation;
-
-                movingFacility = facilityObject.GetComponent<Facility>();
-                movingFacility.SetGhost(true);
                 mode = PlayerMode.Building;
+                ShowBuildModeHint("Entered Build Mode");
+            }
 
-                facilityBox.OpenBox(true);
-                OpenViewPoint(false);
+            facilityBox.OpenBox(true);
+            OpenViewPoint(false);
+            return;
+        }
+
+        if (pickItem.TryGetComponent(out StockCardboardBox box))
+        {
+            box.OpenBox(true);
+            box.isHeld = true;
+        }
+    }
+
+    private void RightButtonPress(InputAction.CallbackContext context)
+    {
+        if (itemIsMove)
+        {
+            return;
+        }
+
+        if (mode == PlayerMode.Building && movingFacility != null && heldFacilityBox == null)
+        {
+            if (TryPackFacility())
+            {
+                PutDown(context);
+            }
+
+            return;
+        }
+
+        if (mode == PlayerMode.Normal)
+        {
+            if (TryReturnStockToBox())
+            {
                 return;
             }
-
-
-
-            if (pickItem.TryGetComponent(out StockCardboardBox box))
-            {
-                box.OpenBox(true);
-                box.isHeld = true;
-            }
-
         }
+
+        PutDown(context);
     }
 
     private void PutDown(InputAction.CallbackContext context)
@@ -405,11 +466,12 @@ public class PlayerController : MonoBehaviour
 
         if (heldFacilityBox != null)
         {
+            movingFacility.SetGhost(false);
             PoolManager.instance.Recycle(movingFacility.gameObject);
             movingFacility = null;
 
             heldFacilityBox = null;
-            mode = PlayerMode.Normal;
+            RestorePlayerMode();
             OpenViewPoint(true);
         }
 
@@ -513,16 +575,60 @@ public class PlayerController : MonoBehaviour
     }
 
     //Action(Facility)
-    private void TryStartMoveFacility()
+    private bool TryPackFacility()
     {
-        if (Physics.Raycast(interactiveRayPoint, out RaycastHit facilityHit, interativeRange, facilityLayer))
+        if (!movingFacility.CanPack())
         {
-            movingFacility = facilityHit.collider.GetComponent<Facility>();
-            OpenViewPoint(false);
-            movingFacility.SetGhost(true);
+            if (movingFacility is Shelf)
+            {
+                ShowBuildModeHint("Remove Items First");
+            }
+            else if (movingFacility is Arcade)
+            {
+                ShowBuildModeHint("Arcade Is In Use");
+            }
 
-
+            return false;
         }
+
+        CreateHeldFacilityBox(movingFacility.facilityData);
+        movingFacility.SetGhost(false);
+        PoolManager.instance.Recycle(movingFacility.gameObject);
+        movingFacility = null;
+        FacilityCountChanged?.Invoke();
+        OpenViewPoint(true);
+        return true;
+    }
+
+    private void TryInteractWithFacility()
+    {
+        if (!Physics.Raycast(interactiveRayPoint, out RaycastHit hit, interativeRange, facilityLayer | itemLayer))
+        {
+            return;
+        }
+
+        if (hit.collider.TryGetComponent<FacilityCardboardBox>(out _))
+        {
+            PickUp(hit);
+            return;
+        }
+
+        if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Item"))
+        {
+            return;
+        }
+
+        Facility facility = hit.collider.GetComponentInParent<Facility>();
+        if (facility == null)
+        {
+            return;
+        }
+
+        movingFacility = facility;
+        originalFacilityPosition = movingFacility.transform.position;
+        originalFacilityRotation = movingFacility.transform.rotation;
+        OpenViewPoint(false);
+        movingFacility.SetGhost(true);
     }
 
     private void MoveFacility()
@@ -535,9 +641,35 @@ public class PlayerController : MonoBehaviour
         if (Physics.Raycast(targetPosition, Vector3.down, out RaycastHit floorHit, floorCheckDistance, planeLayer))
         {
             movingFacility.MoveTo(floorHit.point);
+            movingFacility.CheckPlacement(heldFacilityBox);
         }
+        else
+        {
+            movingFacility.canPlace = false;
+        }
+
+        movingFacility.RefreshGhostMaterial();
     }
 
+
+    private void CancelMoveFacility()
+    {
+        movingFacility.transform.SetPositionAndRotation(originalFacilityPosition, originalFacilityRotation);
+        movingFacility.SetGhost(false);
+        movingFacility = null;
+        OpenViewPoint(true);
+    }
+
+    private void RestorePlayerMode()
+    {
+        if (!wasInBuildMode)
+        {
+            mode = PlayerMode.Normal;
+            ShowBuildModeHint("Exited Build Mode");
+        }
+
+        wasInBuildMode = false;
+    }
 
     public void SetFacilityMoveMode(InputAction.CallbackContext context)
     {
@@ -548,6 +680,12 @@ public class PlayerController : MonoBehaviour
 
             if (heldFacilityBox != null)
             {
+                if (itemIsMove)
+                {
+                    return;
+                }
+
+                wasInBuildMode = false;
                 PutDown(context);
                 return;
             }
@@ -555,19 +693,16 @@ public class PlayerController : MonoBehaviour
             mode = PlayerMode.Normal;
             if (movingFacility != null)
             {
-                movingFacility.SetGhost(false);
-                movingFacility = null;
+                CancelMoveFacility();
             }
 
-            //Test
-            Debug.Log("Facility Moving is disable");
+            ShowBuildModeHint("Exited Build Mode");
 
         }
         else
         {
             mode = PlayerMode.Building;
-            //Test
-            Debug.Log("Facility Moving is enable");
+            ShowBuildModeHint("Entered Build Mode");
         }
 
 
@@ -578,6 +713,18 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+
+    private void ShowBuildModeHint(string message)
+    {
+        if (hintCoroutine != null)
+        {
+            StopCoroutine(hintCoroutine);
+        }
+
+        buildModeHint.text = message;
+        buildModeHint.gameObject.SetActive(true);
+        hintCoroutine = StartCoroutine(HideBuildModeHint());
+    }
 
     private void RotateFacility()
     {
@@ -608,7 +755,7 @@ public class PlayerController : MonoBehaviour
         TimeManager.instance.StartNextDay();
     }
 
-
+    
 
 
     //Input System Area
@@ -626,7 +773,7 @@ public class PlayerController : MonoBehaviour
     {
         InputManager.instance.inputSystem.Player.Jump.started += Jump;
         InputManager.instance.inputSystem.Player.LeftButtonPress.started += LeftButtonPress;
-        InputManager.instance.inputSystem.Player.PutDown.started += PutDown;
+        InputManager.instance.inputSystem.Player.RightButtonPress.started += RightButtonPress;
         InputManager.instance.inputSystem.Player.Throw.started += Throw;
         InputManager.instance.inputSystem.Player.SwitchMode.started += SetFacilityMoveMode;
         InputManager.instance.inputSystem.UI.Cancel.started += ExitComputer;
@@ -637,7 +784,7 @@ public class PlayerController : MonoBehaviour
     {
         InputManager.instance.inputSystem.Player.Jump.started -= Jump;
         InputManager.instance.inputSystem.Player.LeftButtonPress.started -= LeftButtonPress;
-        InputManager.instance.inputSystem.Player.PutDown.started -= PutDown;
+        InputManager.instance.inputSystem.Player.RightButtonPress.started -= RightButtonPress;
         InputManager.instance.inputSystem.Player.Throw.started -= Throw;
         InputManager.instance.inputSystem.Player.SwitchMode.started -= SetFacilityMoveMode;
         InputManager.instance.inputSystem.UI.Cancel.started -= ExitComputer;
@@ -645,10 +792,94 @@ public class PlayerController : MonoBehaviour
 
     }
 
+    //Retrieve Items Related
+    private void CreateHeldFacilityBox(FacilityData facilityData)
+    {
+        pickItem = PoolManager.instance.Get(facilityBoxPrefab);
+        pickItem.transform.SetParent(null);
+        pickItem.transform.localScale = facilityBoxPrefab.transform.localScale;
+        pickedItemWorldScale = pickItem.transform.lossyScale;
+
+        FacilityCardboardBox box = pickItem.GetComponent<FacilityCardboardBox>();
+        box.facilityData = facilityData;
+
+        SetItemPhysics(pickItem, true);
+        pickItem.transform.SetParent(holdPoint);
+        pickItem.transform.localPosition = Vector3.zero;
+        pickItem.transform.localRotation = Quaternion.identity;
+    }
+
+    private void CreateHeldStockBox(StockData stockData)
+    {
+        pickItem = PoolManager.instance.Get(stockData.boxPrefab);
+
+        pickedItemWorldScale = pickItem.transform.lossyScale;
+
+        StockCardboardBox box = pickItem.GetComponent<StockCardboardBox>();
+
+        box.InitializeEmptyBox(stockData);
+
+        SetItemPhysics(pickItem, true);
+
+        pickItem.transform.SetParent(holdPoint);
+        pickItem.transform.localPosition = Vector3.zero;
+        pickItem.transform.localRotation = Quaternion.identity;
+
+        box.OpenBoxImmediately();
+        box.isHeld = true;
+    }
+
+    private bool TryReturnStockToBox()
+    {
+        if (!Physics.Raycast(interactiveRayPoint, out RaycastHit hit, interativeRange, itemLayer))
+        {
+            return false;
+        }
+
+        if (!hit.collider.TryGetComponent<Stock>(out Stock stock))
+        {
+            return false;
+        }
+
+        ShelfSpace shelfSpace = stock.GetComponentInParent<ShelfSpace>();
+
+        if (shelfSpace == null)
+        {
+            return false;
+        }
+
+        if (pickItem == null)
+        {
+            CreateHeldStockBox(stock.stockBasicData);
+        }
+
+        if (!pickItem.TryGetComponent<StockCardboardBox>(out StockCardboardBox box))
+        {
+            return false;
+        }
+
+        if (!box.CanReturnStock(stock.stockBasicData))
+        {
+            return true;
+        }
+
+        Transform targetPoint = box.GetEmptyPoint();
+
+        if (targetPoint == null)
+        {
+            return true;
+        }
+
+        shelfSpace.RemoveStock();
+        StartCoroutine(ReturnStockToBox(stock.gameObject, targetPoint, box));
+
+        return true;
+    }
+
+
     //Frequently Used Function
     private void OpenViewPoint(bool needOpen)
     {
-        GameObject viewCenterPoint = GameManager.instance.hud.gameObject;
         viewCenterPoint.SetActive(needOpen);
     }
 
@@ -780,6 +1011,15 @@ public class PlayerController : MonoBehaviour
         itemIsMove = false;
     }
 
+    private IEnumerator ReturnStockToBox(GameObject stock, Transform targetPoint, StockCardboardBox box)
+    {
+        stock.GetComponent<Rigidbody>().isKinematic = true;
+        stock.GetComponent<Collider>().isTrigger = true;
+
+        yield return ItemMoveTarget(stock, targetPoint, false);
+
+        box.currentAmount++;
+    }
 
     private IEnumerator MoveCameraToComputer()
     {
@@ -846,6 +1086,15 @@ public class PlayerController : MonoBehaviour
 
         computerCameraIsMoving = false;
     }
+
+    private IEnumerator HideBuildModeHint()
+    {
+        yield return new WaitForSecondsRealtime(hintDuration);
+
+        buildModeHint.gameObject.SetActive(false);
+        hintCoroutine = null;
+    }
+
 
     //Ray
     private void GenerateRay()

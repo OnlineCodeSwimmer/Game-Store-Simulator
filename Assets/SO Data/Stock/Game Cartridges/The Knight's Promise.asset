@@ -16,6 +16,7 @@ MonoBehaviour:
   stockName: The Knight's Promise
   stockType: 0
   prefab: {fileID: 662138001575688847, guid: 6e5c80973272ad64b934577023360385, type: 3}
+  boxPrefab: {fileID: 242122769736082281, guid: a796d99f26f8b334283ea488847bbbe0, type: 3}
   purchasePrice: 4
   defaultSellPrice: 8
   productIcon: {fileID: 21300000, guid: 987e77cac1544ab4849a952f6918fd67, type: 3}

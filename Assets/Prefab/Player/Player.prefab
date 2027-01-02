@@ -204,6 +204,7 @@ MonoBehaviour:
   facilityFollowDistance: 3
   floorCheckDistance: 10
   facilityRotateSpeed: 90
+  facilityBoxPrefab: {fileID: 6693998145204565868, guid: eeeb20720ef6f984e82495ea2353fb61, type: 3}
 --- !u!1 &8505348390128808215
 GameObject:
   m_ObjectHideFlags: 0

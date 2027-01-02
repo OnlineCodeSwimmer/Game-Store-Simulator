@@ -6,6 +6,29 @@ public class Shelf : Facility
     [Header("Customer Stand")]
     public BoxCollider customerArea;
 
+    [HideInInspector] public int shelfVersion;
+
+    private void OnDisable()
+    {
+        shelfVersion++;
+    }
+
+    //Recycling Decision
+    public override bool CanPack()
+    {
+        ShelfSpace[] shelfSpaces = GetComponentsInChildren<ShelfSpace>(true);
+
+        foreach (ShelfSpace shelfSpace in shelfSpaces)
+        {
+            if (shelfSpace.currentStockAmount > 0)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
 
     //Shopping Area
     public Vector3 GetRandomCustomerPosition()

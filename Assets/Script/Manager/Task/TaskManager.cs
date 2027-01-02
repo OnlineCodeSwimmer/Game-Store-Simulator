@@ -51,6 +51,7 @@ public class TaskManager : MonoBehaviour
     private void Start()
     {
         InitializeTasks();
+        RefreshFacilityCount();
     }
 
     private void Update()
@@ -169,24 +170,31 @@ public class TaskManager : MonoBehaviour
         }
     }
 
-    //ShelfPlaced Task Related
-    private void HandleFacilityPlaced(Facility facility, FacilityData facilityData)
+    //Facility Count Related
+    private void RefreshFacilityCount()
     {
-        if (facility is Shelf)
+        Shelf[] shelves = FindObjectsByType<Shelf>();
+        int shelfCount = 0;
+        int cardCabinetCount = 0;
+
+        foreach (Shelf shelf in shelves)
         {
-            AddProgress(TaskType.FirstShelfPlaced, 1);
+            if (!shelf.isActiveAndEnabled)
+            {
+                continue;
+            }
+
+            shelfCount++;
+            if (shelf.facilityData == cardCabinetData)
+            {
+                cardCabinetCount++;
+            }
         }
 
-        CountCardCabinetPlaced(facilityData);
+        AddProgress(TaskType.FirstShelfPlaced, shelfCount);
+        AddProgress(TaskType.CardCabinetPlaced, cardCabinetCount);
     }
 
-    private void CountCardCabinetPlaced(FacilityData facilityData)
-    {
-        if (facilityData == cardCabinetData)
-        {
-            AddProgress(TaskType.CardCabinetPlaced, 1);
-        }
-    }
     //CustomersServed Task Related
     private void CountCustomerServed(int amount)
     {
@@ -204,12 +212,12 @@ public class TaskManager : MonoBehaviour
     private void SubscribeEvents()
     {
         Customer.SaleCompleted += HandleSaleCompleted;
-        PlayerController.FacilityPlaced += HandleFacilityPlaced;
+        PlayerController.FacilityCountChanged += RefreshFacilityCount;
     }
 
     private void UnsubscribeEvents()
     {
         Customer.SaleCompleted -= HandleSaleCompleted;
-        PlayerController.FacilityPlaced -= HandleFacilityPlaced;
+        PlayerController.FacilityCountChanged -= RefreshFacilityCount;
     }
 }

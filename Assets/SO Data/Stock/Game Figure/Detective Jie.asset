@@ -16,6 +16,7 @@ MonoBehaviour:
   stockName: Detective Jie
   stockType: 3
   prefab: {fileID: 8255936099238820119, guid: 386d90d042f389343bc1bd81dc140f9c, type: 3}
+  boxPrefab: {fileID: 7583020709585012397, guid: 498cecf7d4c4c344e9c0aebdae4f1c02, type: 3}
   purchasePrice: 300
   defaultSellPrice: 600
   productIcon: {fileID: 21300000, guid: a61563a6b2a865642b1cbdfceb908936, type: 3}

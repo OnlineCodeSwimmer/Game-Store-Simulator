@@ -2812,9 +2812,22 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bea83d469c271d84589677a6e480ac4c, type: 2}
   - {fileID: 11400000, guid: 5869e8137da14b08854b6a09cda41aef, type: 2}
   - {fileID: 11400000, guid: 3a00944182386324da13debdbf0ce1a0, type: 2}
+  - {fileID: 11400000, guid: b2f8c12c0b91b784f9c7545b06e0ee4a, type: 2}
+  - {fileID: 11400000, guid: 4923c2c0dd59c3b46879825e1cc42325, type: 2}
+  - {fileID: 11400000, guid: 66ab740bd73511449961f72ccc0b0a35, type: 2}
+  - {fileID: 11400000, guid: 972c25ef2af4e1d4b88844e62df56b51, type: 2}
+  - {fileID: 11400000, guid: 44d72d91eea846d4d8d6689b715234e4, type: 2}
+  - {fileID: 11400000, guid: ce367567d86348c4d9195187c535ae2e, type: 2}
+  - {fileID: 11400000, guid: d69fca22f5b26bf47bf43ceb38cf1a05, type: 2}
+  - {fileID: 11400000, guid: e5ebb701fac6ddf42acec36d68a676c3, type: 2}
+  - {fileID: 11400000, guid: 033e761f2f1c6cf49a13259c91279ed6, type: 2}
+  - {fileID: 11400000, guid: e27bb7250b3321b41a5c4ac9ef8563ba, type: 2}
+  - {fileID: 11400000, guid: 1b52e62788d598d44a940cd907c1dc7d, type: 2}
   - {fileID: 11400000, guid: 552a5fbd26ff60548846b0fd93383924, type: 2}
   - {fileID: 11400000, guid: 96d529d3237c7394690f8dd400372e69, type: 2}
-  - {fileID: 11400000, guid: 1b52e62788d598d44a940cd907c1dc7d, type: 2}
+  - {fileID: 11400000, guid: 6bddb4990c87114458006d0c070e1ad6, type: 2}
+  - {fileID: 11400000, guid: bff11a13941ee0f4592f0181a15d37d8, type: 2}
+  - {fileID: 11400000, guid: 56c49ef2eeef06c439402ee819868385, type: 2}
   minProductKinds: 1
   maxProductKinds: 3
   minProductAmount: 2

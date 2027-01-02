@@ -13,6 +13,9 @@ public class GameManager : MonoBehaviour
 
     //Check Out
     public Checkout checkOut;
+
+    //Customer Desire Growth Switch
+    public bool enableDesireByDay = true;
     private void Awake()
     {
         instance = this; 

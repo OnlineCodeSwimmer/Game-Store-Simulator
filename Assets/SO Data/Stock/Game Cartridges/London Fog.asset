@@ -16,6 +16,7 @@ MonoBehaviour:
   stockName: London Fog
   stockType: 0
   prefab: {fileID: 2415582885866361393, guid: 3db6aac5230001742932f406df5169ee, type: 3}
+  boxPrefab: {fileID: 242122769736082281, guid: a796d99f26f8b334283ea488847bbbe0, type: 3}
   purchasePrice: 7
   defaultSellPrice: 14
   productIcon: {fileID: 21300000, guid: cd4adbcec9834a70a8c97a5211738ab4, type: 3}

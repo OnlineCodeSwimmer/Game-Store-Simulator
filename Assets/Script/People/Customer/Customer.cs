@@ -59,9 +59,10 @@ public class Customer : MonoBehaviour
 
     //Shopping Variable
     private ShelfSpace targetShelf;
+    private Shelf targetShelfFacility;
+    private int targetShelfVersion;
     private CustomerShoppingItem targetShoppingItem;
     private List<GameObject> takenStocks = new List<GameObject>();
-    private Dictionary<GameObject, ShelfSpace> stockOrigins = new Dictionary<GameObject, ShelfSpace>();
 
     //Shopping Component
     [Header("Shopping Component")]
@@ -120,6 +121,7 @@ public class Customer : MonoBehaviour
 
         queueLookTarget = null;
         targetShelf = null;
+        targetShelfFacility = null;
         targetShoppingItem = null;
 
         cash.SetActive(false);
@@ -146,6 +148,12 @@ public class Customer : MonoBehaviour
     {
         if (currentState == CustomerState.Wandering) return;
         if (currentState == CustomerState.Idle || currentState == CustomerState.PlayingArcade) return;
+        if (currentState == CustomerState.Shopping && !IsTargetShelfValid())
+        {
+            FindNewShelf();
+            return;
+        }
+
         if (navAgent.pathPending) return;
 
         if (navAgent.remainingDistance <= navAgent.stoppingDistance)
@@ -233,11 +241,7 @@ public class Customer : MonoBehaviour
             targetArcadeMachine = null;
         }
 
-        if (currentState != CustomerState.GoingToExit)
-        {
-            ReturnUnpaidStocks(takenStocks);
-        }
-
+        ReturnUnpaidStocks(takenStocks);
         ReturnToPool();
     }
 
@@ -245,29 +249,11 @@ public class Customer : MonoBehaviour
     {
         foreach (GameObject stock in stocks)
         {
-            ShelfSpace shelf = stockOrigins[stock];
             StockData data = stock.GetComponent<Stock>().stockBasicData;
-            Transform point = null;
-
-            if (shelf != null && shelf.isActiveAndEnabled && shelf.GetComponentInParent<Facility>().enabled)
-            {
-                point = shelf.TryPlaceStock(data);
-            }
 
             stock.transform.SetParent(null, true);
             stock.transform.localScale = data.prefab.transform.localScale;
-            stock.GetComponent<Rigidbody>().isKinematic = true;
-            stock.GetComponent<Collider>().isTrigger = true;
-
-            if (point == null)
-            {
-                GameManager.instance.checkOut.PutAsideStock(stock);
-                continue;
-            }
-
-            stock.transform.SetPositionAndRotation(point.position, point.rotation);
-            stock.transform.SetParent(point, true);
-            stock.SetActive(true);
+            GameManager.instance.checkOut.PutAsideStock(stock);
         }
 
         stocks.Clear();
@@ -285,15 +271,15 @@ public class Customer : MonoBehaviour
         }
 
         takenStocks.Clear();
-        stockOrigins.Clear();
         PoolManager.instance.Recycle(gameObject);
     }
 
     private void GoToShelf(ShelfSpace shelf)
     {
         targetShelf = shelf;
-        Shelf facility = targetShelf.GetComponentInParent<Shelf>();
-        Vector3 shelfPosition = facility.GetRandomCustomerPosition();
+        targetShelfFacility = targetShelf.GetComponentInParent<Shelf>();
+        targetShelfVersion = targetShelfFacility.shelfVersion;
+        Vector3 shelfPosition = targetShelfFacility.GetRandomCustomerPosition();
         WalkTo(shelfPosition);
         currentState = CustomerState.Shopping;
     }
@@ -330,8 +316,16 @@ public class Customer : MonoBehaviour
     private IEnumerator WaitAtShelf()
     {
         yield return new WaitForSeconds(1f);
+        if (!IsTargetShelfValid())
+        {
+            FindNewShelf();
+            yield break;
+        }
+
         animator.SetTrigger("Grab");
     }
+
+
 
 
 
@@ -340,7 +334,15 @@ public class Customer : MonoBehaviour
     {
         shoppingList.Clear();
 
-        List<StockData> availableStocks = new List<StockData>(purchasableStocks);
+        List<StockData> availableStocks = new List<StockData>();
+
+        for (int i = 0; i < purchasableStocks.Length; i++)
+        {
+            if (CanGenerateDesire(purchasableStocks[i]))
+            {
+                availableStocks.Add(purchasableStocks[i]);
+            }
+        }
 
         //Fix Intention
         for (int i = 0; i < fixedPurchaseStocks.Length; i++)
@@ -353,7 +355,9 @@ public class Customer : MonoBehaviour
         }
 
         //Random Intention
-        int productKinds = Random.Range(minProductKinds, Mathf.Min(maxProductKinds, availableStocks.Count) + 1);
+        int maxKinds = Mathf.Min(maxProductKinds, availableStocks.Count);
+        int minKinds = Mathf.Min(minProductKinds, availableStocks.Count);
+        int productKinds = Random.Range(minKinds, maxKinds + 1);
 
         for (int i = 0; i < productKinds; i++)
         {
@@ -392,18 +396,49 @@ public class Customer : MonoBehaviour
         return null;
     }
 
+    private bool IsTargetShelfValid()
+    {
+        return targetShelfFacility.isActiveAndEnabled && targetShelfFacility.shelfVersion == targetShelfVersion;
+    }
+
+    private void FindNewShelf()
+    {
+        ShelfSpace newShelf = FindTargetShelf();
+
+        if (newShelf != null)
+        {
+            GoToShelf(newShelf);
+            return;
+        }
+
+        if (takenStocks.Count > 0)
+        {
+            GoToCheckout();
+        }
+        else
+        {
+            StartCoroutine(WanderInStore());
+        }
+    }
 
     private void StoreTakenStock(GameObject stockObject)
     {
         takenStocks.Add(stockObject);
-        stockOrigins[stockObject] = targetShelf;
         stockObject.transform.SetParent(stockStoragePoint);
         stockObject.transform.localPosition = Vector3.zero;
         stockObject.transform.localRotation = Quaternion.identity;
         stockObject.SetActive(false);
     }
 
+    private bool CanGenerateDesire(StockData stockData)
+    {
+        if (!GameManager.instance.enableDesireByDay)
+        {
+            return true;
+        }
 
+        return TimeManager.instance.currentDay >= stockData.desireUnlockDay;
+    }
 
     //Queueing
     private void GoToCheckout()
@@ -458,13 +493,26 @@ public class Customer : MonoBehaviour
         return stocks;
     }
 
-    //Playing Arcade
+    //Arcade Related
     private bool TryGoToArcade()
     {
-        if (arcadeDesirePool.Length == 0) return false;
+        List<FacilityData> availableArcades = new List<FacilityData>();
 
-        int randomIndex = Random.Range(0, arcadeDesirePool.Length);
-        FacilityData desiredArcade = arcadeDesirePool[randomIndex];
+        for (int i = 0; i < arcadeDesirePool.Length; i++)
+        {
+            if (CanGenerateDesire(arcadeDesirePool[i]))
+            {
+                availableArcades.Add(arcadeDesirePool[i]);
+            }
+        }
+
+        if (availableArcades.Count == 0)
+        {
+            return false;
+        }
+
+        int randomIndex = Random.Range(0, availableArcades.Count);
+        FacilityData desiredArcade = availableArcades[randomIndex];
 
         Arcade[] machines = FindObjectsByType<Arcade>();
         
@@ -508,6 +556,16 @@ public class Customer : MonoBehaviour
         }
     }
 
+
+    private bool CanGenerateDesire(FacilityData facilityData)
+    {
+        if (!GameManager.instance.enableDesireByDay)
+        {
+            return true;
+        }
+
+        return TimeManager.instance.currentDay >= facilityData.desireUnlockDay;
+    }
 
     //Wandering
 
@@ -596,6 +654,11 @@ public class Customer : MonoBehaviour
     //Animaiton Event
     public void TakeOneItem()
     {
+        if (!IsTargetShelfValid())
+        {
+            return;
+        }
+
         //Grab 
         if (targetShelf.currentStockBasicData ==targetShoppingItem.stockData)
         {
@@ -617,6 +680,12 @@ public class Customer : MonoBehaviour
 
     public void CheckContinueShopping()
     {
+        if (!IsTargetShelfValid())
+        {
+            FindNewShelf();
+            return;
+        }
+
         /*
          If the current shelf is empty or the item currently being purchased has been completed, 
          proceed to check the next item or scan the store for other available items to purchase.

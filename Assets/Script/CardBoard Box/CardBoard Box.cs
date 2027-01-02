@@ -26,6 +26,12 @@ public class CardBoardBox : MonoBehaviour
         animator.SetBool("Open", needOpen);
     }
 
+    public void OpenBoxImmediately()
+    {
+        OpenBox(true);
+        animator.Play("Base Layer.CardBoard Box Open", 0, 1f);
+        animator.Update(0f);
+    }
 
     private void ResetToClosedState()
     {

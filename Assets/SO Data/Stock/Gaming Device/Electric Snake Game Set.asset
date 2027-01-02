@@ -16,6 +16,7 @@ MonoBehaviour:
   stockName: Electric Snake Game Set
   stockType: 1
   prefab: {fileID: 3808509786123870814, guid: 84fd389978c1ee940a8f7385d08c0d98, type: 3}
+  boxPrefab: {fileID: 2186131957285675005, guid: b3cb2b713e322c04ea47e2a5f02ae66e, type: 3}
   purchasePrice: 20
   defaultSellPrice: 70
   productIcon: {fileID: 21300000, guid: 47d450169e0b64443aab143a24967e38, type: 3}

@@ -16,6 +16,7 @@ MonoBehaviour:
   stockName: Leg King
   stockType: 2
   prefab: {fileID: 458791358712138408, guid: 6372357c6074de143869b74dcaa2020c, type: 3}
+  boxPrefab: {fileID: 242122769736082281, guid: f067c97eb169c484fa398229969e2ac0, type: 3}
   purchasePrice: 3
   defaultSellPrice: 9
   productIcon: {fileID: 21300000, guid: 71d32f23c0218024b9b58ba32a8b92f3, type: 3}

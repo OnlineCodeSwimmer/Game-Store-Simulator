@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: First Shelf
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   taskType: 2
-  progressMode: 0
+  progressMode: 1
   taskName: First Shelf
   description: Place your first shelf
   targetAmount: 1

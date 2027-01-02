@@ -7,7 +7,7 @@ public class TimeManager : MonoBehaviour
     public static TimeManager instance;
 
     //Time Progress Related (Hour & Minute)
-    private const int OpeningMinute = 17 * 60+30;
+    private const int OpeningMinute = 8 * 60;
     public const int ClosingMinute = 18 * 60;
     public int currentMinutes = OpeningMinute;
     private float elapsedSeconds;

@@ -955,6 +955,60 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.19577503, y: 0.23373294, z: 0.07652433}
   m_Center: {x: 0.023020186, y: 0.033850074, z: 0.010505848}
+--- !u!1 &2615844420861892287
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1399812821343790239}
+  - component: {fileID: 9114461306342899674}
+  m_Layer: 12
+  m_Name: Placement Collider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1399812821343790239
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2615844420861892287}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.010923777, z: -0.0026250016}
+  m_LocalScale: {x: 0.99, y: 0.99, z: 0.99}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4744202246462280363}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &9114461306342899674
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2615844420861892287}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: 63286ddfddbed504ea60d887d83e7412, type: 2}
 --- !u!1 &2813135193793942276
 GameObject:
   m_ObjectHideFlags: 0
@@ -1276,6 +1330,7 @@ Transform:
   - {fileID: 8966755575617543199}
   - {fileID: 8449895151608713227}
   - {fileID: 4708205892196251793}
+  - {fileID: 1399812821343790239}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -89.462, z: 0}
 --- !u!33 &5047924724246272555
@@ -1374,9 +1429,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22df07e43019fed47a87b6f99ff48209, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shelf
+  facilityData: {fileID: 11400000, guid: 4d3ae8f99fb5d084b9f36d082b8e826d, type: 2}
   offsetY: 0
   offsetX: 0
   ghostMaterial: {fileID: 2100000, guid: 605a82763fafa3e438a5861ae2726fe1, type: 2}
+  invalidGhostMaterial: {fileID: 2100000, guid: cf2cfdd167a64a8daf95b0b5b7ff8304, type: 2}
+  placementCollider: {fileID: 9114461306342899674}
+  placementObstacleLayer:
+    serializedVersion: 2
+    m_Bits: 7945
+  canPlace: 0
   placementObstacle: {fileID: 710063450217865002}
   customerArea: {fileID: 6987758873558237363}
 --- !u!208 &710063450217865002

@@ -15,7 +15,8 @@ MonoBehaviour:
   stockId: 00002
   stockName: The Sacred Gun
   stockType: 0
-  prefab: {fileID: 3047285443851278520, guid: e831a7255282d7a48b73c5c6146f0349, type: 3}
+  prefab: {fileID: 3047285443851278520, guid: 91e6eb934a0131e4991f8cb90a7c23dc, type: 3}
+  boxPrefab: {fileID: 242122769736082281, guid: a796d99f26f8b334283ea488847bbbe0, type: 3}
   purchasePrice: 5
   defaultSellPrice: 10
   productIcon: {fileID: 21300000, guid: c435560ae94fd8c4c9306daf4c790571, type: 3}

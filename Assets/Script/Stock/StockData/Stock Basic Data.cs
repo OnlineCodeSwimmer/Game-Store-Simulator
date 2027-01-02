@@ -15,6 +15,7 @@ public class StockData : ScriptableObject
     public string stockName;
     public StockType stockType;
     public GameObject prefab;
+    public GameObject boxPrefab;
     public float purchasePrice;    
     public float defaultSellPrice;
     public Sprite productIcon;

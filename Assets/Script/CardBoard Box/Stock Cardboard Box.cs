@@ -62,6 +62,41 @@ public class StockCardboardBox : CardBoardBox
         return null;
     }
 
+    //Retrieve Items Related
+    public void InitializeEmptyBox(StockData stockBasicData)
+    {
+        stockData = stockBasicData;
+        currentAmount = 0;
+        isHeld = false;
+    }
 
+    public bool CanReturnStock(StockData stockBasicData)
+    {
+        if (stockData != stockBasicData)
+        {
+            return false;
+        }
 
+        if (currentAmount >= Amount)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    public Transform GetEmptyPoint()
+    {
+        for (int i = 0; i < placement.childCount; i++)
+        {
+            Transform point = placement.GetChild(i);
+
+            if (point.childCount == 0)
+            {
+                return point;
+            }
+        }
+
+        return null;
+    }
 }

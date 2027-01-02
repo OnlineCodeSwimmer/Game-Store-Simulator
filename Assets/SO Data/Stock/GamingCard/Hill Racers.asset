@@ -16,6 +16,7 @@ MonoBehaviour:
   stockName: Hill Racing
   stockType: 2
   prefab: {fileID: 458791358712138408, guid: 5f52039c00256be48ac994a9a2b00dd5, type: 3}
+  boxPrefab: {fileID: 242122769736082281, guid: f067c97eb169c484fa398229969e2ac0, type: 3}
   purchasePrice: 2
   defaultSellPrice: 6
   productIcon: {fileID: 21300000, guid: 4a342c2daf5403842a1f168ccca971dc, type: 3}

@@ -16,6 +16,7 @@ MonoBehaviour:
   stockName: CBOX Game Controller
   stockType: 1
   prefab: {fileID: 7458158394154988335, guid: df6f0f4b29dd9144b8a16a97c98db947, type: 3}
+  boxPrefab: {fileID: 2186131957285675005, guid: b3cb2b713e322c04ea47e2a5f02ae66e, type: 3}
   purchasePrice: 50
   defaultSellPrice: 100
   productIcon: {fileID: 21300000, guid: 1f5b1071558e3c747924cc9136b8b861, type: 3}

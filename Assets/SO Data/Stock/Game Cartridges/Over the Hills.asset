@@ -16,6 +16,7 @@ MonoBehaviour:
   stockName: Over the Hills
   stockType: 0
   prefab: {fileID: 5027094770180937065, guid: 1a027cbca5ed82142b683723a2ab5b10, type: 3}
+  boxPrefab: {fileID: 242122769736082281, guid: a796d99f26f8b334283ea488847bbbe0, type: 3}
   purchasePrice: 6
   defaultSellPrice: 9
   productIcon: {fileID: 21300000, guid: 8c2da9266cf347ffb1e3696506193fb0, type: 3}

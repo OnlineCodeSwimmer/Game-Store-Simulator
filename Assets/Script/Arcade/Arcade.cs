@@ -4,9 +4,6 @@ using UnityEngine.UI;
 
 public class Arcade : Facility
 {
-    [Header("Facility Data")]
-    public FacilityData facilityData;
-
     [Header("Customer Position")]
     public Transform customerPoint;
 
@@ -24,6 +21,11 @@ public class Arcade : Facility
     public Texture2D[] gameImages;
     public float imageSwitchInterval = 1f;
 
+
+    public override bool CanPack()
+    {
+        return !isOccupied;
+    }
 
     public IEnumerator PlayGame(Customer customer)
     {

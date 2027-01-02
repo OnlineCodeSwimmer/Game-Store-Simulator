@@ -16,6 +16,7 @@ MonoBehaviour:
   stockName: StarFall Strike
   stockType: 0
   prefab: {fileID: 3047285443851278520, guid: e831a7255282d7a48b73c5c6146f0349, type: 3}
+  boxPrefab: {fileID: 242122769736082281, guid: a796d99f26f8b334283ea488847bbbe0, type: 3}
   purchasePrice: 3
   defaultSellPrice: 5
   productIcon: {fileID: 21300000, guid: 913511b8c66b3134085e747c3adb7899, type: 3}

@@ -16,6 +16,7 @@ MonoBehaviour:
   stockName: QS4 $30 Gift Card
   stockType: 2
   prefab: {fileID: 458791358712138408, guid: 4aae68e4150ed7b4990cdb8ee1d6e94b, type: 3}
+  boxPrefab: {fileID: 242122769736082281, guid: 717b3d3d9ff0853408ca27f207706332, type: 3}
   purchasePrice: 15
   defaultSellPrice: 30
   productIcon: {fileID: 21300000, guid: 86206efa48c6ba641b6a7d3ff8774acd, type: 3}

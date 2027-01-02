@@ -16,6 +16,7 @@ MonoBehaviour:
   stockName: Knight Ming
   stockType: 3
   prefab: {fileID: 45822389968685135, guid: d1c3e78b867642646b42728e941c04a2, type: 3}
+  boxPrefab: {fileID: 7583020709585012397, guid: 498cecf7d4c4c344e9c0aebdae4f1c02, type: 3}
   purchasePrice: 50
   defaultSellPrice: 70
   productIcon: {fileID: 21300000, guid: 007b09700fb22604aa0bdfa311be21ec, type: 3}

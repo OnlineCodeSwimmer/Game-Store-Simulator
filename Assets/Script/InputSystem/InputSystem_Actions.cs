@@ -174,7 +174,7 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""PutDown"",
+                    ""name"": ""RightButtonPress"",
                     ""type"": ""Button"",
                     ""id"": ""cfa30075-6bd4-4106-9718-1f3d57c5e69b"",
                     ""expectedControlType"": """",
@@ -621,7 +621,7 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""PutDown"",
+                    ""action"": ""RightButtonPress"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -1295,7 +1295,7 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
         m_Player_Previous = m_Player.FindAction("Previous", throwIfNotFound: true);
         m_Player_Next = m_Player.FindAction("Next", throwIfNotFound: true);
         m_Player_Sprint = m_Player.FindAction("Sprint", throwIfNotFound: true);
-        m_Player_PutDown = m_Player.FindAction("PutDown", throwIfNotFound: true);
+        m_Player_RightButtonPress = m_Player.FindAction("RightButtonPress", throwIfNotFound: true);
         m_Player_Throw = m_Player.FindAction("Throw", throwIfNotFound: true);
         m_Player_LeftButtonPress = m_Player.FindAction("LeftButtonPress", throwIfNotFound: true);
         m_Player_SwitchMode = m_Player.FindAction("SwitchMode", throwIfNotFound: true);
@@ -1403,7 +1403,7 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Previous;
     private readonly InputAction m_Player_Next;
     private readonly InputAction m_Player_Sprint;
-    private readonly InputAction m_Player_PutDown;
+    private readonly InputAction m_Player_RightButtonPress;
     private readonly InputAction m_Player_Throw;
     private readonly InputAction m_Player_LeftButtonPress;
     private readonly InputAction m_Player_SwitchMode;
@@ -1457,9 +1457,9 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Sprint => m_Wrapper.m_Player_Sprint;
         /// <summary>
-        /// Provides access to the underlying input action "Player/PutDown".
+        /// Provides access to the underlying input action "Player/RightButtonPress".
         /// </summary>
-        public InputAction @PutDown => m_Wrapper.m_Player_PutDown;
+        public InputAction @RightButtonPress => m_Wrapper.m_Player_RightButtonPress;
         /// <summary>
         /// Provides access to the underlying input action "Player/Throw".
         /// </summary>
@@ -1533,9 +1533,9 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
             @Sprint.started += instance.OnSprint;
             @Sprint.performed += instance.OnSprint;
             @Sprint.canceled += instance.OnSprint;
-            @PutDown.started += instance.OnPutDown;
-            @PutDown.performed += instance.OnPutDown;
-            @PutDown.canceled += instance.OnPutDown;
+            @RightButtonPress.started += instance.OnRightButtonPress;
+            @RightButtonPress.performed += instance.OnRightButtonPress;
+            @RightButtonPress.canceled += instance.OnRightButtonPress;
             @Throw.started += instance.OnThrow;
             @Throw.performed += instance.OnThrow;
             @Throw.canceled += instance.OnThrow;
@@ -1589,9 +1589,9 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
             @Sprint.started -= instance.OnSprint;
             @Sprint.performed -= instance.OnSprint;
             @Sprint.canceled -= instance.OnSprint;
-            @PutDown.started -= instance.OnPutDown;
-            @PutDown.performed -= instance.OnPutDown;
-            @PutDown.canceled -= instance.OnPutDown;
+            @RightButtonPress.started -= instance.OnRightButtonPress;
+            @RightButtonPress.performed -= instance.OnRightButtonPress;
+            @RightButtonPress.canceled -= instance.OnRightButtonPress;
             @Throw.started -= instance.OnThrow;
             @Throw.performed -= instance.OnThrow;
             @Throw.canceled -= instance.OnThrow;
@@ -1971,12 +1971,12 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnSprint(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "PutDown" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "RightButtonPress" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnPutDown(InputAction.CallbackContext context);
+        void OnRightButtonPress(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Throw" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

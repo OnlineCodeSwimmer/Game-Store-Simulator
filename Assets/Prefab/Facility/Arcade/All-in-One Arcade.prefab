@@ -72,6 +72,60 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
+--- !u!1 &3233000507546079935
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5118475321439077414}
+  - component: {fileID: 6774020805634604445}
+  m_Layer: 12
+  m_Name: Placement Collider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5118475321439077414
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3233000507546079935}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.0015347489, y: 0.010000003, z: 0}
+  m_LocalScale: {x: 0.99, y: 0.99, z: 0.99}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 669727834225998807}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &6774020805634604445
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3233000507546079935}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -9163212363617154300, guid: dc9fa14826381ac4690564143b5979ca, type: 3}
 --- !u!1 &7869194119510333790
 GameObject:
   m_ObjectHideFlags: 0
@@ -242,6 +296,7 @@ Transform:
   m_Children:
   - {fileID: 922499591316941286}
   - {fileID: 3857429299990473198}
+  - {fileID: 5118475321439077414}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &402893457944101899
@@ -338,6 +393,12 @@ MonoBehaviour:
   offsetY: 0
   offsetX: 0
   ghostMaterial: {fileID: 2100000, guid: 605a82763fafa3e438a5861ae2726fe1, type: 2}
+  invalidGhostMaterial: {fileID: 2100000, guid: cf2cfdd167a64a8daf95b0b5b7ff8304, type: 2}
+  placementCollider: {fileID: 6774020805634604445}
+  placementObstacleLayer:
+    serializedVersion: 2
+    m_Bits: 7945
+  canPlace: 0
   placementObstacle: {fileID: 710063450217865004}
   facilityData: {fileID: 11400000, guid: d6470ba806c8fb44d99bc3f752c813e0, type: 2}
   customerPoint: {fileID: 922499591316941286}

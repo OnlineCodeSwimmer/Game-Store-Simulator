@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Place a Card Cabinet
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   taskType: 4
-  progressMode: 0
+  progressMode: 1
   taskName: Place a Card Cabinet
   description: Place a card cabinet in your store
   targetAmount: 1

@@ -16,6 +16,7 @@ MonoBehaviour:
   stockName: Factory Tycoon
   stockType: 0
   prefab: {fileID: 2187778645249622662, guid: b553998bf0e4707428f87ee5d6dee8ec, type: 3}
+  boxPrefab: {fileID: 242122769736082281, guid: a796d99f26f8b334283ea488847bbbe0, type: 3}
   purchasePrice: 6
   defaultSellPrice: 12
   productIcon: {fileID: 21300000, guid: 31c1de1bed2846f3a7d46a2a7475f055, type: 3}

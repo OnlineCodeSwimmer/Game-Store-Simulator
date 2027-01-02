@@ -155,4 +155,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c892c825903c09944b1a878d01c864d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stock
-  stockBasicData: {fileID: 11400000, guid: 3a00944182386324da13debdbf0ce1a0, type: 2}
+  stockBasicData: {fileID: 11400000, guid: e8360a7641304b65bce4502e1ca37574, type: 2}

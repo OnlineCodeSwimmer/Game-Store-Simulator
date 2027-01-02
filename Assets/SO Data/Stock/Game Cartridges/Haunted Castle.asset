@@ -16,6 +16,7 @@ MonoBehaviour:
   stockName: Haunted Castle
   stockType: 0
   prefab: {fileID: 636970005811678517, guid: aa91d315f22ffcd459fdccf3d3f030d9, type: 3}
+  boxPrefab: {fileID: 242122769736082281, guid: a796d99f26f8b334283ea488847bbbe0, type: 3}
   purchasePrice: 9
   defaultSellPrice: 15
   productIcon: {fileID: 21300000, guid: 390eda6fe95c4f4894c69a2e7b54f5ad, type: 3}
